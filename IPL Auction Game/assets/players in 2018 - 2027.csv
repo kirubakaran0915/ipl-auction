@@ -1,0 +1,622 @@
+player_id,name,full_name,country,role,born,batting_hand,bowling_style,bowling_kind,cricsheet_id,espncricinfo_id,wikidata_id,url
+6,Brendon McCullum,Brendon Barrie McCullum,New Zealand,Wicketkeeper,1981-09-27,right,,,b8a55852,37737,Q3345051,https://iplt20players.com/players/brendon-mccullum
+9,Ishant Sharma,Ishant Sharma,India,Bowler,1988-09-02,right,Right-arm fast-medium,pace,5bb1a1c4,236779,Q3522062,https://iplt20players.com/players/ishant-sharma
+20,Virat Kohli,Virat Kohli,India,Batter,1988-11-05,right,Right-arm medium,pace,ba607b88,253802,Q213854,https://iplt20players.com/players/virat-kohli
+22,Wriddhiman Saha,Wriddhiman Saha,India,Wicketkeeper,1984-10-24,right,,,fe11caa6,279810,Q3528391,https://iplt20players.com/players/wriddhiman-saha
+29,Gautam Gambhir,Gautam Gambhir,India,Batter,1981-10-14,left,Right-arm legbreak,spin,bb345e0b,28763,Q2721515,https://iplt20players.com/players/gautam-gambhir
+37,Dinesh Karthik,Krishnakumar Dinesh Karthik,India,Wicketkeeper,1985-06-01,right,,,c03f1114,30045,Q3519679,https://iplt20players.com/players/dinesh-karthik
+44,Manoj Tiwary,Manoj Kumar Tiwary,India,Batter,1985-11-14,right,Right-arm legbreak,spin,26e5cabf,35565,Q3595506,https://iplt20players.com/players/manoj-tiwary
+47,MS Dhoni,Mahendra Singh Dhoni,India,Wicketkeeper,1981-07-07,right,Right-arm medium,pace,4a8a2e3b,28081,Q470774,https://iplt20players.com/players/ms-dhoni
+51,Parthiv Patel,Parthiv Ajay Patel,India,Wicketkeeper,1985-03-09,left,,,b5da6c24,32242,Q2723815,https://iplt20players.com/players/parthiv-patel
+52,Piyush Chawla,Piyush Pramod Chawla,India,Bowler,1988-12-24,left,Right-arm legbreak,spin,98ae73b1,32966,Q3521395,https://iplt20players.com/players/piyush-chawla
+54,Ravindra Jadeja,Ravindrasinh Anirudhsinh Jadeja,India,Bowling all-rounder,1988-12-06,left,Left-arm orthodox,spin,fe93fd9d,234675,Q2721457,https://iplt20players.com/players/ravindra-jadeja
+56,Shikhar Dhawan,Shikhar Dhawan,India,Batter,1985-12-05,left,Right-arm offbreak,spin,0a476045,28235,Q7487024,https://iplt20players.com/players/shikhar-dhawan
+58,Suresh Raina,Suresh Kumar Raina,India,Batter,1986-11-27,left,Right-arm offbreak,spin,1dc12ab9,33335,Q3519505,https://iplt20players.com/players/suresh-raina
+62,Shane Watson,Shane Robert Watson,Australia,Batting all-rounder,1981-06-17,right,Right-arm fast-medium,pace,4329fbb5,8180,Q2732224,https://iplt20players.com/players/shane-watson
+66,Yusuf Pathan,Yusuf Khan Pathan,India,Batting all-rounder,1982-11-17,right,Right-arm offbreak,spin,3c6ffae8,32498,Q3522100,https://iplt20players.com/players/yusuf-pathan
+67,Yuvraj Singh,Yuvraj Singh,India,Batting all-rounder,1981-12-12,left,Left-arm orthodox,spin,1c914163,36084,Q2723790,https://iplt20players.com/players/yuvraj-singh
+74,Dhawal Kulkarni,Dhawal Kulkarni,India,Bowler,1988-12-10,right,Right-arm fast-medium,pace,d2a989fc,277955,Q5269461,https://iplt20players.com/players/dhawal-kulkarni
+75,Harbhajan Singh,Harbhajan Singh,India,Bowler,1980-07-03,right,Right-arm offbreak,spin,8b5b6769,29264,Q9475,https://iplt20players.com/players/harbhajan-singh
+81,Vinay Kumar,Ranganath Vinay Kumar,India,Bowler,1984-02-12,right,Right-arm fast-medium,pace,41eb4a4f,35731,Q3536937,https://iplt20players.com/players/vinay-kumar
+82,Rohit Sharma,Rohit Gurunath Sharma,India,Batter,1987-04-30,right,Right-arm offbreak,spin,740742ef,34102,Q3520045,https://iplt20players.com/players/rohit-sharma
+84,Robin Uthappa,Robin Venu Uthappa,India,Wicketkeeper,1985-11-11,right,Right-arm medium,pace,1c17e270,35582,Q2745297,https://iplt20players.com/players/robin-uthappa
+101,Dwayne Bravo,Dwayne John Bravo,West Indies,Batting all-rounder,1983-10-07,right,Right-arm fast-medium,pace,87e562a9,51439,Q3038629,https://iplt20players.com/players/dwayne-bravo
+105,Ajinkya Rahane,Ajinkya Madhukar Rahane,India,Batter,1988-06-06,right,Right-arm medium,pace,29e95537,277916,Q137669,https://iplt20players.com/players/ajinkya-rahane
+107,Saurabh Tiwary,Saurabh Sunil Tiwary,India,Batter,1989-12-30,left,,,709b0bac,35390,Q3528835,https://iplt20players.com/players/saurabh-tiwary
+115,Dale Steyn,Dale Willem Steyn,South Africa,Bowler,1983-06-27,right,Right-arm fast,pace,8fd1a8f5,47492,Q3531671,https://iplt20players.com/players/dale-steyn
+119,Manish Pandey,Manish Krishnanand Pandey,India,Batter,1989-09-10,right,Right-arm medium,pace,93b4fc78,290630,Q11027874,https://iplt20players.com/players/manish-pandey
+127,AB de Villiers,Abraham Benjamin de Villiers,South Africa,Wicketkeeper,1984-02-17,right,Right-arm medium,pace,c4487b84,44936,Q3011889,https://iplt20players.com/players/ab-de-villiers
+129,Pradeep Sangwan,Pradeep Jaibeer Sangwan,India,Bowler,1990-11-05,right,Left-arm fast-medium,pace,9fc0ef64,279545,Q3528207,https://iplt20players.com/players/pradeep-sangwan
+146,Amit Mishra,Amit Mishra,India,Bowler,1982-11-24,right,Right-arm legbreak,spin,6b19d823,31107,Q3520722,https://iplt20players.com/players/amit-mishra
+159,Shreevats Goswami,Shreevats Pratyush Goswami,India,Wicketkeeper,1989-05-18,left,,,541f85c9,302579,Q7503564,https://iplt20players.com/players/shreevats-goswami
+167,Jean-Paul Duminy,Jean-Paul Duminy,South Africa,Batting all-rounder,1984-04-14,left,Right-arm offbreak,spin,2e8994e7,44932,Q3531633,https://iplt20players.com/players/jean-paul-duminy
+170,Ravichandran Ashwin,Ravichandran Ashwin,India,Bowling all-rounder,1986-09-17,right,Right-arm offbreak,spin,495d42a5,26421,Q3007571,https://iplt20players.com/players/ravichandran-ashwin
+171,Lasith Malinga,Separamadu Lasith Malinga,Sri Lanka,Bowler,1983-08-28,right,Right-arm fast,pace,a12e1d51,49758,Q2312779,https://iplt20players.com/players/lasith-malinga
+175,Chris Gayle,Christopher Henry Gayle,West Indies,Batter,1979-09-21,left,Right-arm offbreak,spin,db584dad,51880,Q2732196,https://iplt20players.com/players/chris-gayle
+179,Moises Henriques,Moises Constantino Henriques,Australia,Batting all-rounder,1987-02-01,right,Right-arm fast-medium,pace,32198ae0,5961,Q3288799,https://iplt20players.com/players/moises-henriques
+185,Karn Sharma,Karn Vinod Sharma,India,Bowler,1987-10-23,left,Right-arm legbreak,spin,119678fd,30288,Q16225462,https://iplt20players.com/players/karn-sharma
+186,Anureet Singh,Kathuria Anureet Singh,India,Bowler,1988-03-02,right,Right-arm medium,pace,69be866a,376324,Q4777899,https://iplt20players.com/players/anureet-singh
+188,David Warner,David Andrew Warner,Australia,Batter,1986-10-27,left,,,dcce6f09,219889,Q3018962,https://iplt20players.com/players/david-warner
+203,Murali Vijay,Murali Vijay,India,Batter,1984-04-01,right,Right-arm offbreak,spin,4b57e452,237095,Q3521445,https://iplt20players.com/players/murali-vijay
+204,Naman Ojha,Naman Vinaykumar Ojha,India,Wicketkeeper,1983-07-20,right,,,890946a0,32102,Q6961274,https://iplt20players.com/players/naman-ojha
+225,Cheteshwar Pujara,Cheteshwar Arvind Pujara,India,Batter,1988-01-25,right,Right-arm legbreak,spin,d4f9dbd4,32540,Q142613,https://iplt20players.com/players/cheteshwar-pujara
+230,Aditya Tare,Aditya Prakash Tare,India,Wicketkeeper,1987-11-07,right,,,855a210c,333904,Q4683090,https://iplt20players.com/players/aditya-tare
+231,Ambati Rayudu,Ambati Thirupathi Rayudu,India,Batter,1985-09-23,right,Right-arm offbreak,spin,70d205c9,33141,Q3520403,https://iplt20players.com/players/ambati-rayudu
+237,Eoin Morgan,Eoin Joseph Gerard Morgan,England,Batter,1986-09-10,left,Right-arm medium,pace,d2a6c0e6,24598,Q3522251,https://iplt20players.com/players/eoin-morgan
+242,Bipul Sharma,Bipul Sharma,India,Bowler,1983-09-28,left,Left-arm orthodox,spin,c18496e1,35928,Q4915509,https://iplt20players.com/players/bipul-sharma
+244,Kieron Pollard,Kieron Adrian Pollard,West Indies,Batting all-rounder,1987-05-12,right,Right-arm medium,pace,a757b0d8,230559,Q3530594,https://iplt20players.com/players/kieron-pollard
+250,Umesh Yadav,Umesh Yadav,India,Bowler,1987-10-25,right,Right-arm fast,pace,cc1e8c68,376116,Q3521468,https://iplt20players.com/players/umesh-yadav
+255,Harpreet Singh Bhatia,Harpreet Singh Bhatia,India,Batter,1991-08-11,left,Right-arm medium,pace,28c78fb3,340854,Q5663652,https://iplt20players.com/players/harpreet-singh-bhatia
+256,Mandeep Singh,Mandeep Singh,India,Batter,1991-12-18,right,Right-arm medium,pace,c3a96caf,398506,Q6747933,https://iplt20players.com/players/mandeep-singh
+257,Kedar Jadhav,Kedar Mahadav Jadhav,India,Batting all-rounder,1985-03-26,right,Right-arm offbreak,spin,99d63244,290716,Q6382528,https://iplt20players.com/players/kedar-jadhav
+266,Jaydev Unadkat,Jaydev Dipakbhai Unadkat,India,Bowler,1991-10-18,right,Left-arm fast-medium,pace,1e66c162,390484,Q6167758,https://iplt20players.com/players/jaydev-unadkat
+269,Mitchell Marsh,Mitchell Ross Marsh,Australia,Batting all-rounder,1991-10-20,right,Right-arm fast-medium,pace,3d8feaf8,272450,Q13579875,https://iplt20players.com/players/mitchell-marsh
+276,Aaron Finch,Aaron James Finch,Australia,Batter,1986-11-17,right,Left-arm orthodox,spin,b8d490fd,5334,Q4662015,https://iplt20players.com/players/aaron-finch
+277,Stuart Binny,Stuart Binny,India,Batting all-rounder,1984-06-03,right,Right-arm medium,pace,bd17b45f,27223,Q3527608,https://iplt20players.com/players/stuart-binny
+280,Tim Southee,Timothy Grant Southee,New Zealand,Bowler,1988-12-11,right,Right-arm fast-medium,pace,13c35c9e,232364,Q3529779,https://iplt20players.com/players/tim-southee
+283,Daniel Christian,Daniel Trevor Christian,Australia,Bowling all-rounder,1983-05-04,right,Right-arm fast-medium,pace,2a2e6343,4864,Q5216804,https://iplt20players.com/players/daniel-christian
+284,Ishank Jaggi,Ishank Rajiv Jaggi,India,Batter,1989-01-27,right,Right-arm legbreak,spin,dded65e7,279554,Q6079984,https://iplt20players.com/players/ishank-jaggi
+285,Mayank Agarwal,Mayank Anurag Agarwal,India,Batter,1991-02-16,right,Right-arm offbreak,spin,00ea847a,398438,Q6796841,https://iplt20players.com/players/mayank-agarwal
+294,Wayne Parnell,Wayne Dillon Parnell,South Africa,Bowler,1989-07-30,left,Left-arm fast-medium,pace,3a60e0b5,265564,Q3521498,https://iplt20players.com/players/wayne-parnell
+296,Shahbaz Nadeem,Shahbaz Nadeem,India,Bowler,1989-08-12,right,Left-arm orthodox,spin,9d80c5e1,31872,Q7461486,https://iplt20players.com/players/shahbaz-nadeem
+301,Shakib Al Hasan,Shakib Al Hasan,Bangladesh,Batting all-rounder,1987-03-24,left,Left-arm orthodox,spin,7dc35884,56143,Q266104,https://iplt20players.com/players/shakib-al-hasan
+302,Matthew Wade,Matthew Scott Wade,Australia,Wicketkeeper,1987-12-26,left,,,afa7e784,230193,Q3299813,https://iplt20players.com/players/matthew-wade
+307,Varun Aaron,Varun Aaron,India,Bowler,1989-10-29,right,Right-arm fast,pace,0a3d54b9,360911,Q137577,https://iplt20players.com/players/varun-aaron
+312,Faf du Plessis,Francois du Plessis,South Africa,Batter,1984-07-13,right,Right-arm legbreak,spin,3355b542,44828,Q429539,https://iplt20players.com/players/faf-du-plessis
+316,Colin Ingram,Colin Alexander Ingram,South Africa,Batter,1985-07-03,left,Right-arm legbreak,spin,c995d726,45705,Q3529574,https://iplt20players.com/players/colin-ingram
+317,Bhuvneshwar Kumar,Bhuvneshwar Kumar Singh,India,Bowler,1990-02-05,right,Right-arm fast-medium,pace,2e81a32d,326016,Q2003153,https://iplt20players.com/players/bhuvneshwar-kumar
+327,Shrikant Mundhe,Shrikant Mundhe,India,Bowling all-rounder,1988-10-27,right,Right-arm fast-medium,pace,0af3426f,279862,Q7503962,https://iplt20players.com/players/shrikant-mundhe
+330,Glenn Maxwell,Glenn James Maxwell,Australia,Batting all-rounder,1988-10-14,right,Right-arm offbreak,spin,b681e71e,325026,Q4272108,https://iplt20players.com/players/glenn-maxwell
+334,Suryakumar Yadav,Suryakumar Ashok Yadav,India,Batter,1990-09-14,right,Right-arm offbreak,spin,271f83cd,446507,Q15864307,https://iplt20players.com/players/suryakumar-yadav
+335,Steven Smith,Steven Peter Devereux Smith,Australia,Batter,1989-06-02,right,Right-arm legbreak,spin,30a45b23,267192,Q7613970,https://iplt20players.com/players/steven-smith
+336,Ankit Sharma,Ankit Nagendra Sharma,India,Bowler,1991-04-20,left,Left-arm orthodox,spin,24d94623,422992,Q4766068,https://iplt20players.com/players/ankit-sharma
+339,Harshal Patel,Harshal Vikram Patel,India,Bowler,1990-11-23,right,Right-arm fast-medium,pace,f986ca1a,390481,Q5673850,https://iplt20players.com/players/harshal-patel
+341,Sunil Narine,Sunil Philip Narine,West Indies,Bowling all-rounder,1988-05-26,left,Right-arm offbreak,spin,9d430b40,230558,Q7640331,https://iplt20players.com/players/sunil-narine
+349,David Miller,David Andrew Miller,South Africa,Batter,1989-06-10,left,,,d67d5f00,321777,Q6828449,https://iplt20players.com/players/david-miller
+351,Pawan Negi,Pawan Negi,India,Bowling all-rounder,1993-01-06,left,Left-arm orthodox,spin,f62772e5,530773,Q7156110,https://iplt20players.com/players/pawan-negi
+360,Gurkeerat Singh Mann,Gurkeerat Rupinder Singh,India,Batter,1990-06-29,right,Right-arm offbreak,spin,6eb146d2,537124,Q5620114,https://iplt20players.com/players/gurkeerat-singh-mann
+363,Andre Russell,Andre Dwayne Russell,West Indies,Bowling all-rounder,1988-04-29,right,Right-arm fast,pace,bbd41817,276298,Q3531349,https://iplt20players.com/players/andre-russell
+365,Chris Lynn,Christopher Austin Lynn,Australia,Batter,1990-04-10,right,Left-arm orthodox,spin,45eda7c8,326637,Q5107293,https://iplt20players.com/players/chris-lynn
+368,Jasprit Bumrah,Jasprit Jasbirsingh Bumrah,India,Bowler,1993-12-06,right,Right-arm fast,pace,462411b3,625383,Q16227998,https://iplt20players.com/players/jasprit-bumrah
+369,Karun Nair,Karun Nair,India,Batter,1991-12-06,right,Right-arm offbreak,spin,944533a5,398439,Q6373656,https://iplt20players.com/players/karun-nair
+370,Mitchell Johnson,Mitchell Guy Johnson,Australia,Bowler,1981-11-02,left,Left-arm fast,pace,f5180fe6,6033,Q3180617,https://iplt20players.com/players/mitchell-johnson
+371,Hanuma Vihari,Gade Hanuma Vihari,India,Batting all-rounder,1993-10-13,right,Right-arm offbreak,spin,94253925,452044,Q5651344,https://iplt20players.com/players/hanuma-vihari
+372,Ankit Rajpoot,Ankit Singh Rajpoot,India,Bowler,1993-12-04,right,Right-arm fast-medium,pace,db31895a,591650,Q4766065,https://iplt20players.com/players/ankit-rajpoot
+373,Ben Laughlin,Ben Laughlin,Australia,Bowler,1982-10-03,right,Right-arm fast-medium,pace,b2a79f17,315623,Q4886040,https://iplt20players.com/players/ben-laughlin
+376,Manan Vohra,Manan Vohra,India,Batter,1993-07-18,right,Right-arm medium,pace,c03e2850,532856,Q6746878,https://iplt20players.com/players/manan-vohra
+377,Mohammed Shami,Mohammed Shami Ahmed,India,Bowler,1990-09-03,right,Right-arm fast,pace,8cf9814c,481896,Q7487531,https://iplt20players.com/players/mohammed-shami
+379,Rishi Dhawan,Rishi Dhawan,India,Bowling all-rounder,1990-02-19,right,Right-arm fast-medium,pace,26a85969,290727,Q7336038,https://iplt20players.com/players/rishi-dhawan
+380,Chris Morris,Christopher Henry Morris,South Africa,Bowling all-rounder,1987-04-30,right,Right-arm fast-medium,pace,fb66ce1f,439952,Q5107508,https://iplt20players.com/players/chris-morris
+381,KL Rahul,Kannaur Lokesh Rahul,India,Wicketkeeper,1992-04-18,right,,,b17e2f24,422108,Q6668646,https://iplt20players.com/players/kl-rahul
+382,Siddarth Kaul,Siddarth Kaul,India,Bowler,1990-05-19,right,Right-arm fast-medium,pace,dcf81436,326017,Q7508050,https://iplt20players.com/players/siddarth-kaul
+383,Mohit Sharma,Mohit Mahipal Sharma,India,Bowler,1988-09-18,right,Right-arm fast-medium,pace,759ac88f,537119,Q6894216,https://iplt20players.com/players/mohit-sharma
+386,Sanju Samson,Sanju Viswanath Samson,India,Wicketkeeper,1994-11-11,right,,,a4cc73aa,425943,Q7418593,https://iplt20players.com/players/sanju-samson
+388,Quinton de Kock,Quinton de Kock,South Africa,Wicketkeeper,1992-12-17,left,,,372455c4,379143,Q7272502,https://iplt20players.com/players/quinton-de-kock
+389,Jason Holder,Jason Omar Holder,West Indies,Bowling all-rounder,1991-11-05,right,Right-arm fast-medium,pace,0f721006,391485,Q6162716,https://iplt20players.com/players/jason-holder
+391,Yuzvendra Chahal,Yuzvendra Singh Chahal,India,Bowler,1990-07-23,right,Right-arm legbreak,spin,57ee1fde,430246,Q8062264,https://iplt20players.com/players/yuzvendra-chahal
+394,Sachin Baby,Sachin Baby,India,Batter,1988-12-18,left,Right-arm offbreak,spin,dc9dd038,432783,Q7396732,https://iplt20players.com/players/sachin-baby
+395,Kane Richardson,Kane William Richardson,Australia,Bowler,1991-02-12,right,Right-arm fast-medium,pace,dfc4d8b5,272262,Q6361846,https://iplt20players.com/players/kane-richardson
+400,Pravin V Tambe,Pravin Vijay Tambe,India,Bowler,1971-10-08,right,Right-arm legbreak,spin,6aed7e79,587152,Q16213801,https://iplt20players.com/players/pravin-v-tambe
+402,Sandeep Sharma,Sandeep Sharma,India,Bowler,1993-05-18,right,Right-arm fast-medium,pace,ce820073,438362,Q7416085,https://iplt20players.com/players/sandeep-sharma
+403,Nathan Coulter-Nile,Nathan Mitchell Coulter-Nile,Australia,Bowler,1987-10-11,right,Right-arm fast,pace,56ab442f,261354,Q6968991,https://iplt20players.com/players/nathan-coulter-nile
+404,Axar Patel,Axar Rajeshbhai Patel,India,Bowling all-rounder,1994-01-20,left,Left-arm orthodox,spin,2e171977,554691,Q16225109,https://iplt20players.com/players/axar-patel
+405,Corey Anderson,Corey James Anderson,New Zealand,Batting all-rounder,1990-12-13,left,Left-arm fast-medium,pace,8abdf100,277662,Q5170329,https://iplt20players.com/players/corey-anderson
+406,James Neesham,James Douglas Sheahan Neesham,New Zealand,Batting all-rounder,1990-09-17,left,Right-arm fast-medium,pace,9219eff0,355269,Q15769329,https://iplt20players.com/players/james-neesham
+407,Mitchell Starc,Mitchell Aaron Starc,Australia,Bowler,1990-01-30,left,Left-arm fast,pace,3fb19989,311592,Q6881406,https://iplt20players.com/players/mitchell-starc
+409,Apoorv Wankhade,Apoorv Vijay Wankhade,India,Batter,1992-03-14,right,,,5708d0b6,505773,Q28549328,https://iplt20players.com/players/apoorv-wankhade
+411,Rilee Rossouw,Rilee Roscoe Rossouw,South Africa,Batter,1989-10-09,left,Right-arm offbreak,spin,cad00a4d,318845,Q7334164,https://iplt20players.com/players/rilee-rossouw
+412,Rahul Tewatia,Rahul Tewatia,India,Bowling all-rounder,1993-05-20,left,Right-arm legbreak,spin,39a2dfa8,423838,Q17082560,https://iplt20players.com/players/rahul-tewatia
+414,Imran Tahir,Mohammad Imran Tahir,South Africa,Bowler,1979-03-27,right,Right-arm legbreak,spin,acee4cc4,40618,Q3530644,https://iplt20players.com/players/imran-tahir
+417,Vijay Shankar,Vijay Shankar,India,Batting all-rounder,1991-01-26,right,Right-arm medium,pace,0994d0ae,477021,Q19571705,https://iplt20players.com/players/vijay-shankar
+418,Ben Cutting,Benjamin Colin James Cutting,Australia,Bowling all-rounder,1987-01-30,right,Right-arm fast-medium,pace,2e11c706,230371,Q4885492,https://iplt20players.com/players/ben-cutting
+421,Shreyas Gopal,Shreyas Gopal,India,Bowler,1993-09-04,right,Right-arm legbreak,spin,7a8bd078,344580,Q16228274,https://iplt20players.com/players/shreyas-gopal
+422,Pat Cummins,Patrick James Cummins,Australia,Bowler,1993-05-08,right,Right-arm fast,pace,ded9240e,489889,Q7143348,https://iplt20players.com/players/pat-cummins
+426,Shreyas Iyer,Shreyas Santosh Iyer,India,Batter,1994-12-06,right,Right-arm legbreak,spin,85ec8e33,642519,Q18705305,https://iplt20players.com/players/shreyas-iyer
+427,Deepak Hooda,Deepak Jagbir Hooda,India,Batting all-rounder,1995-04-19,right,Right-arm offbreak,spin,73ad96ed,497121,Q18637468,https://iplt20players.com/players/deepak-hooda
+428,KC Cariappa,Konganda Charamanna Cariappa,India,Bowler,1994-04-13,right,Right-arm legbreak,spin,edb3d4f8,777537,Q19891104,https://iplt20players.com/players/kc-cariappa
+429,Kane Williamson,Kane Stuart Williamson,New Zealand,Batter,1990-08-08,right,Right-arm offbreak,spin,d027ba9f,277906,Q3532495,https://iplt20players.com/players/kane-williamson
+430,Sean Abbott,Sean Anthony Abbott,Australia,Bowler,1992-02-29,right,Right-arm fast-medium,pace,1a2676c5,398666,Q7440795,https://iplt20players.com/players/sean-abbott
+431,Trent Boult,Trent Alexander Boult,New Zealand,Bowler,1989-07-22,right,Left-arm fast-medium,pace,a818c1be,277912,Q12053380,https://iplt20players.com/players/trent-boult
+432,Jagadeesha Suchith,Jagadeesha Suchith,India,Bowler,1994-01-16,left,Left-arm orthodox,spin,4125d931,527663,Q19898501,https://iplt20players.com/players/jagadeesha-suchith
+433,David Wiese,David Wiese,South Africa,Batting all-rounder,1985-05-18,right,Right-arm fast-medium,pace,aa8d28ae,221140,Q5241054,https://iplt20players.com/players/david-wiese
+434,Hardik Pandya,Hardik Himanshu Pandya,India,Batting all-rounder,1993-10-11,right,Right-arm fast-medium,pace,dbe50b21,625371,Q19895060,https://iplt20players.com/players/hardik-pandya
+435,Mitchell McClenaghan,Mitchell John McClenaghan,New Zealand,Bowler,1986-06-11,left,Left-arm fast-medium,pace,51a3c5ef,319439,Q6881299,https://iplt20players.com/players/mitchell-mcclenaghan
+436,Sarfaraz Khan,Sarfaraz Naushad Khan,India,Batter,1997-10-22,right,Right-arm legbreak,spin,f088b960,642525,Q19827869,https://iplt20players.com/players/sarfaraz-khan
+437,Jayant Yadav,Jayant Yadav,India,Bowler,1990-01-22,right,Right-arm offbreak,spin,81049310,447587,Q19571971,https://iplt20players.com/players/jayant-yadav
+439,Shardul Thakur,Shardul Narendra Thakur,India,Bowling all-rounder,1991-10-16,right,Right-arm fast-medium,pace,1abb78f8,475281,Q18638089,https://iplt20players.com/players/shardul-thakur
+442,Barinder Sran,Barinder Balbirsingh Sran,India,Bowler,1992-12-10,left,Left-arm fast-medium,pace,d8b2f218,537126,Q20890056,https://iplt20players.com/players/barinder-sran
+443,Jos Buttler,Joseph Charles Buttler,England,Wicketkeeper,1990-09-08,right,,,99b75528,308967,Q6279104,https://iplt20players.com/players/jos-buttler
+444,Murugan Ashwin,Murugan Ashwin,India,Bowler,1990-09-08,right,Right-arm legbreak,spin,e2db2409,528067,Q22003201,https://iplt20players.com/players/murugan-ashwin
+445,Colin Munro,Colin Munro,New Zealand,Batter,1987-03-11,left,Right-arm medium,pace,af2c687b,232359,Q5145435,https://iplt20players.com/players/colin-munro
+446,Carlos Brathwaite,Carlos Ricardo Brathwaite,West Indies,Bowling all-rounder,1988-07-18,right,Right-arm fast-medium,pace,e342e5fb,457249,Q18684975,https://iplt20players.com/players/carlos-brathwaite
+447,Ishan Kishan,Ishan Pranav Kumar Pandey Kishan,India,Wicketkeeper,1998-07-18,left,,,752f7486,720471,Q21621705,https://iplt20players.com/players/ishan-kishan
+448,Marcus Stoinis,Marcus Peter Stoinis,Australia,Batting all-rounder,1989-08-16,right,Right-arm medium,pace,d9273ee7,325012,Q6758472,https://iplt20players.com/players/marcus-stoinis
+449,Pardeep Sahu,Pardeep Sahu,India,Batting all-rounder,1985-08-21,right,Right-arm legbreak,spin,9a0146b3,34155,Q23883404,https://iplt20players.com/players/pardeep-sahu
+450,Adam Milne,Adam Fraser Milne,New Zealand,Bowler,1992-04-13,right,Right-arm fast,pace,350bb1b1,450860,Q4679499,https://iplt20players.com/players/adam-milne
+451,Mustafizur Rahman,Mustafizur Rahman,Bangladesh,Bowler,1995-09-06,left,Left-arm fast-medium,pace,0a8fce53,330902,Q19829386,https://iplt20players.com/players/mustafizur-rahman
+452,Kuldeep Yadav,Kuldeep Yadav,India,Bowler,1994-12-14,left,Left-arm wrist-spin,spin,8d2c70ad,559235,Q16225904,https://iplt20players.com/players/kuldeep-yadav
+453,Akshdeep Nath,Akshdeep Deependra Nath,India,Batting all-rounder,1993-05-10,right,Right-arm fast-medium,pace,f10e94c4,500360,Q16224978,https://iplt20players.com/players/akshdeep-nath
+454,Krunal Pandya,Krunal Himashu Pandya,India,Batting all-rounder,1991-03-24,left,Left-arm orthodox,spin,5b8c830e,471342,Q20745147,https://iplt20players.com/players/krunal-pandya
+456,Martin Guptill,Martin James Guptill,New Zealand,Batter,1986-09-30,right,Right-arm offbreak,spin,2be41edb,226492,Q6775582,https://iplt20players.com/players/martin-guptill
+457,Travis Head,Travis Michael Head,Australia,Batter,1993-12-29,left,Right-arm offbreak,spin,12b610c2,530011,Q7836266,https://iplt20players.com/players/travis-head
+458,Tabraiz Shamsi,Tabraiz Shamsi,South Africa,Bowler,1990-02-18,right,Left-arm wrist-spin,spin,a03bba42,379145,Q18387474,https://iplt20players.com/players/tabraiz-shamsi
+459,Nikhil Naik,Nikhil Shankar Naik,India,Wicketkeeper,1994-11-09,right,Right-arm offbreak,spin,aedc3b7c,554700,Q19894383,https://iplt20players.com/players/nikhil-naik
+460,Rishabh Pant,Rishabh Rajendra Pant,India,Wicketkeeper,1997-10-04,left,,,919a3be2,931581,Q21622311,https://iplt20players.com/players/rishabh-pant
+463,Sam Billings,Samuel William Billings,England,Wicketkeeper,1991-06-15,right,,,c16d4035,297628,Q7407186,https://iplt20players.com/players/sam-billings
+465,Swapnil Singh,Swapnil Singh,India,Bowler,1991-01-22,right,Left-arm orthodox,spin,983f2f61,232292,Q21063151,https://iplt20players.com/players/swapnil-singh
+467,Adam Zampa,Adam Zampa,Australia,Bowler,1992-03-31,right,Right-arm legbreak,spin,14f96089,379504,Q16225921,https://iplt20players.com/players/adam-zampa
+468,Chris Jordan,Christopher James Jordan,England,Bowler,1988-10-04,right,Right-arm fast-medium,pace,ffe699c0,288992,Q5107047,https://iplt20players.com/players/chris-jordan
+471,Nitish Rana,Nitish Rana,India,Batter,1993-12-27,left,Right-arm offbreak,spin,fb2d1dda,604527,Q20745110,https://iplt20players.com/players/nitish-rana
+472,Deepak Chahar,Deepak Lokandersingh Chahar,India,Bowler,1992-08-07,right,Right-arm fast-medium,pace,23eeb873,447261,Q5250490,https://iplt20players.com/players/deepak-chahar
+474,Aniket Choudhary,Aniket Vinod Choudhary,India,Bowler,1990-01-28,right,Left-arm fast-medium,pace,18e6906e,527299,Q18763957,https://iplt20players.com/players/aniket-choudhary
+475,Rashid Khan,Rashid Khan Arman,Afghanistan,Bowling all-rounder,1998-09-20,right,Right-arm legbreak,spin,5f547c8b,793463,Q21621685,https://iplt20players.com/players/rashid-khan
+476,Tymal Mills,Tymal Solomon Mills,England,Bowler,1992-08-12,right,Left-arm fast,pace,245c97cb,459257,Q7860348,https://iplt20players.com/players/tymal-mills
+477,Ben Stokes,Ben Stokes,England,Batting all-rounder,1991-06-04,left,Right-arm fast-medium,pace,e087956b,311158,Q4886521,https://iplt20players.com/players/ben-stokes
+478,Chris Woakes,Christopher Roger Woakes,England,Bowling all-rounder,1989-03-02,right,Right-arm fast-medium,pace,4c5d73db,247235,Q5108508,https://iplt20players.com/players/chris-woakes
+479,Jason Roy,Jason Jonathan Roy,England,Batter,1990-07-21,right,,,d1c36f5c,298438,Q6163392,https://iplt20players.com/players/jason-roy
+480,Billy Stanlake,Billy Stanlake,Australia,Bowler,1994-11-04,left,Right-arm fast,pace,6834d1f2,533042,Q21622952,https://iplt20players.com/players/billy-stanlake
+481,Rahul Chahar,Rahul Desraj Chahar,India,Bowler,1999-08-04,right,Right-arm legbreak,spin,2ed569a0,1064812,Q27736420,https://iplt20players.com/players/rahul-chahar
+482,T Natarajan,Thangarasu Natarajan,India,Bowler,1991-04-04,left,Left-arm fast-medium,pace,ce794613,802575,Q27662918,https://iplt20players.com/players/t-natarajan
+483,Vishnu Vinod,Vishnu Vinod,India,Wicketkeeper,1993-12-02,right,,,0494fa6e,732293,Q27744660,https://iplt20players.com/players/vishnu-vinod
+484,Basil Thampi,Basil Thampi,India,Bowler,1993-09-11,right,Right-arm fast-medium,pace,871e9faf,732291,Q27306270,https://iplt20players.com/players/basil-thampi
+485,Tejas Baroka,Tejas Baroka,India,Bowling all-rounder,1996-02-01,right,Right-arm offbreak,spin,c28e9f12,1082859,Q29298561,https://iplt20players.com/players/tejas-baroka
+486,Rahul Tripathi,Rahul Ajay Tripathi,India,Batter,1991-03-02,right,Right-arm medium,pace,77255a9e,446763,Q21623163,https://iplt20players.com/players/rahul-tripathi
+487,Colin de Grandhomme,Colin de Grandhomme,New Zealand,Batting all-rounder,1986-07-22,right,Right-arm fast-medium,pace,94d7f855,55395,Q5145709,https://iplt20players.com/players/colin-de-grandhomme
+488,Andrew Tye,Andrew James Tye,Australia,Bowler,1986-12-12,right,Right-arm fast-medium,pace,7c7d63a2,459508,Q18352272,https://iplt20players.com/players/andrew-tye
+489,Lockie Ferguson,Lachlan Hammond Ferguson,New Zealand,Bowler,1991-06-13,right,Right-arm fast,pace,2f9d0389,493773,Q21621282,https://iplt20players.com/players/lockie-ferguson
+490,Mohammad Nabi,Mohammad Nabi,Afghanistan,Bowling all-rounder,1985-01-01,right,Right-arm offbreak,spin,62af8546,25913,Q1600257,https://iplt20players.com/players/mohammad-nabi
+491,Mohammed Siraj,Mohammed Siraj,India,Bowler,1994-03-13,right,Right-arm fast,pace,2f49c897,940973,Q23761458,https://iplt20players.com/players/mohammed-siraj
+492,Kagiso Rabada,Kagiso Rabada,South Africa,Bowler,1995-05-25,left,Right-arm fast,pace,e62dd25d,550215,Q16225238,https://iplt20players.com/players/kagiso-rabada
+493,Washington Sundar,Washington Sundar,India,Bowling all-rounder,1999-10-05,left,Right-arm offbreak,spin,f19ccfad,719715,Q24572606,https://iplt20players.com/players/washington-sundar
+494,Nathu Singh,Nathu Bharat Singh,India,Bowler,1995-09-08,right,Right-arm fast-medium,pace,b822e99c,853259,Q21622898,https://iplt20players.com/players/nathu-singh
+499,Sheldon Jackson,Sheldon Philip Jackson,India,Wicketkeeper,1986-09-27,right,,,acc1aeda,237696,Q7493516,https://iplt20players.com/players/sheldon-jackson
+500,Rovman Powell,Rovman Powell,West Indies,Batter,1993-07-23,right,Right-arm fast-medium,pace,650d5e49,820351,Q22279728,https://iplt20players.com/players/rovman-powell
+501,Matt Henry,Matthew James Henry,New Zealand,Bowler,1991-12-14,right,Right-arm fast-medium,pace,e84ac20c,506612,Q16224322,https://iplt20players.com/players/matt-henry
+502,Avesh Khan,Avesh Khan,India,Bowler,1996-12-13,right,Right-arm fast-medium,pace,eef2536f,694211,Q20744906,https://iplt20players.com/players/avesh-khan
+503,Evin Lewis,Evin Lewis,West Indies,Batter,1991-12-27,left,,,0ebfb1ad,431901,Q16224701,https://iplt20players.com/players/evin-lewis
+504,Mayank Markande,Mayank Markande,India,Bowler,1997-11-11,right,Right-arm legbreak,spin,a9fd84fb,1081442,Q47490298,https://iplt20players.com/players/mayank-markande
+505,Mark Wood,Mark Wood,England,Bowler,1990-01-11,right,Right-arm fast,pace,8d92a2c3,351588,Q6770412,https://iplt20players.com/players/mark-wood
+506,Kulwant Khejroliya,Kulwant Khejroliya,India,Bowler,1992-03-13,left,Left-arm fast-medium,pace,fa2f1dde,1083033,Q28843030,https://iplt20players.com/players/kulwant-khejroliya
+507,Mujeeb Ur Rahman,Mujeeb Ur Rahman Zadran,Afghanistan,Bowler,2001-03-28,right,Right-arm offbreak,spin,7d92277a,974109,Q35780586,https://iplt20players.com/players/mujeeb-ur-rahman
+508,Rinku Singh,Rinku Khanchand Singh,India,Batter,1997-10-12,left,Right-arm offbreak,spin,0a509d6b,723105,Q24005099,https://iplt20players.com/players/rinku-singh
+509,D Arcy Short,D Arcy John Matthew Short,Australia,Batter,1990-08-09,left,Left-arm wrist-spin,spin,1a156c88,308798,Q5203105,https://iplt20players.com/players/d-arcy-short
+510,Krishnappa Gowtham,Krishnappa Gowtham,India,Bowling all-rounder,1988-10-20,right,Right-arm offbreak,spin,90de905a,424377,Q21285166,https://iplt20players.com/players/krishnappa-gowtham
+511,Shivam Mavi,Shivam Pankaj Mavi,India,Bowler,1998-11-26,right,Right-arm fast-medium,pace,c38d3503,1079848,Q47489065,https://iplt20players.com/players/shivam-mavi
+512,Tom Curran,Thomas Kevin Curran,England,Bowling all-rounder,1995-03-12,right,Right-arm fast-medium,pace,e86754b2,550235,Q16228090,https://iplt20players.com/players/tom-curran
+513,Akila Dananjaya,Mahamarakkala Kurukulasooriya Patabendige Akila Dananjaya Perera,Sri Lanka,Bowler,1993-10-04,left,Right-arm offbreak,spin,5b16a806,574178,Q2829042,https://iplt20players.com/players/akila-dananjaya
+514,Shubman Gill,Shubman Gill,India,Batter,1999-09-08,right,Right-arm offbreak,spin,b4b99816,1070173,Q28840013,https://iplt20players.com/players/shubman-gill
+515,Heinrich Klaasen,Heinrich Klaasen,South Africa,Wicketkeeper,1991-07-30,right,Right-arm offbreak,spin,235c2bb6,436757,Q20981646,https://iplt20players.com/players/heinrich-klaasen
+516,Jofra Archer,Jofra Chioke Archer,England,Bowler,1995-04-01,right,Right-arm fast,pace,5574750c,669855,Q25714029,https://iplt20players.com/players/jofra-archer
+517,Ricky Bhui,Ricky Kannakumar Bhui,India,Batter,1996-09-29,right,Right-arm legbreak,spin,b63e358a,642531,Q16226616,https://iplt20players.com/players/ricky-bhui
+518,Liam Plunkett,Liam Edward Plunkett,England,Bowler,1985-04-06,right,Right-arm fast,pace,9a963804,19264,Q3526393,https://iplt20players.com/players/liam-plunkett
+519,Prithvi Shaw,Prithvi Pankaj Shaw,India,Batter,1999-11-09,right,Right-arm offbreak,spin,8b3e9c7c,1070168,Q16240331,https://iplt20players.com/players/prithvi-shaw
+520,Alex Hales,Alexander Daniel Hales,England,Batter,1989-01-03,right,Right-arm medium,pace,92aeac25,249866,Q4717118,https://iplt20players.com/players/alex-hales
+521,Ish Sodhi,Inderbir Singh Sodhi,New Zealand,Bowler,1992-10-31,right,Right-arm legbreak,spin,641ac5ff,559066,Q16225579,https://iplt20players.com/players/ish-sodhi
+522,Mahipal Lomror,Mahipal Krishan Lomror,India,Batting all-rounder,1999-11-16,left,Left-arm orthodox,spin,da934ee8,853265,Q27656620,https://iplt20players.com/players/mahipal-lomror
+523,KM Asif,KM Asif,India,Bowler,1993-07-24,right,Right-arm fast-medium,pace,798cc28e,1083030,Q47508041,https://iplt20players.com/players/km-asif
+524,Lungi Ngidi,Lungisani Ngidi,South Africa,Bowler,1996-03-29,right,Right-arm fast,pace,f834dcfc,542023,Q24579247,https://iplt20players.com/players/lungi-ngidi
+525,David Willey,David Willey,England,Bowling all-rounder,1990-02-28,left,Left-arm fast-medium,pace,7f048519,308251,Q5241102,https://iplt20players.com/players/david-willey
+526,Dhruv Shorey,Dhruv Ranjan Shorey,India,Batter,1992-06-05,right,Right-arm offbreak,spin,faa7365d,590327,Q21622869,https://iplt20players.com/players/dhruv-shorey
+527,Prasidh Krishna,Muralikrishna Prasidh Krishna,India,Bowler,1996-02-19,right,Right-arm fast,pace,85e0cf10,917159,Q21621739,https://iplt20players.com/players/prasidh-krishna
+528,Moeen Ali,Moeen Munir Ali,England,Batting all-rounder,1987-06-18,left,Right-arm offbreak,spin,bb351c23,8917,Q6890053,https://iplt20players.com/players/moeen-ali
+529,Prashant Chopra,Prashant Chopra,India,Wicketkeeper,1992-10-07,right,Right-arm legbreak,spin,8ac93ca2,500135,Q16234456,https://iplt20players.com/players/prashant-chopra
+530,Abhishek Sharma,Abhishek Sharma,India,Batting all-rounder,2000-09-04,left,Left-arm orthodox,spin,f29185a1,1070183,Q19803999,https://iplt20players.com/players/abhishek-sharma
+531,Junior Dala,Carl Junior Dala,South Africa,Bowler,1989-12-29,right,Right-arm medium,pace,1cb14aa4,545467,Q6313225,https://iplt20players.com/players/junior-dala
+532,Javon Searles,Javon Philip Ramon Scantlebury-Searles,West Indies,Bowling all-rounder,1986-12-21,right,Right-arm fast-medium,pace,99ed60f8,230554,Q6165809,https://iplt20players.com/players/javon-searles
+533,Sandeep Lamichhane,Sandeep Lamichhane,Nepal,Bowler,2000-08-02,right,Right-arm legbreak,spin,b410bd3d,960361,Q23884700,https://iplt20players.com/players/sandeep-lamichhane
+534,Khaleel Ahmed,Syed Khaleel Khursheed Ahmed,India,Bowler,1997-12-05,right,Left-arm fast-medium,pace,a2f46292,942645,Q28673896,https://iplt20players.com/players/khaleel-ahmed
+535,Navdeep Saini,Navdeep Amarjeet Saini,India,Bowler,1992-11-23,right,Right-arm fast,pace,21d4e29b,700167,Q21622671,https://iplt20players.com/players/navdeep-saini
+536,Shivam Dube,Shivam Dube,India,Batting all-rounder,1993-06-26,left,Right-arm medium,pace,a4e37e47,714451,Q28561470,https://iplt20players.com/players/shivam-dube
+537,Shimron Hetmyer,Shimron Odilon Hetmyer,West Indies,Batter,1996-12-26,left,,,48a1d7b7,670025,Q20631208,https://iplt20players.com/players/shimron-hetmyer
+538,Jonny Bairstow,Jonathan Marc Bairstow,England,Wicketkeeper,1989-09-26,right,Right-arm medium,pace,abb83e27,297433,Q3183593,https://iplt20players.com/players/jonny-bairstow
+539,Keemo Paul,Keemo Mandela Angus Paul,West Indies,Bowling all-rounder,1998-02-21,right,Right-arm fast-medium,pace,75224f22,677081,Q22007353,https://iplt20players.com/players/keemo-paul
+540,Rasikh Salam Dar,Rasikh Salam Dar,India,Bowler,2000-04-05,right,Right-arm fast-medium,pace,b8527c3d,1161489,Q56877098,https://iplt20players.com/players/rasikh-salam-dar
+541,Nicholas Pooran,Nicholas Pooran,West Indies,Wicketkeeper,1995-10-02,left,Right-arm offbreak,spin,3241e3fd,604302,Q17484247,https://iplt20players.com/players/nicholas-pooran
+542,Sam Curran,Samuel Matthew Curran,England,Bowling all-rounder,1998-06-03,left,Left-arm fast-medium,pace,e94915e6,662973,Q20676350,https://iplt20players.com/players/sam-curran
+543,Varun Chakaravarthy,Varun Chakaravarthy Vinod,India,Bowler,1991-08-29,right,Right-arm legbreak,spin,5b7ab5a9,1108375,Q56678468,https://iplt20players.com/players/varun-chakaravarthy
+544,Hardus Viljoen,GC Viljoen,South Africa,Bowler,1989-03-06,right,Right-arm fast-medium,pace,a316d663,375126,Q16225771,https://iplt20players.com/players/hardus-viljoen
+545,Mitchell Santner,Mitchell Josef Santner,New Zealand,Bowling all-rounder,1992-02-05,left,Left-arm orthodox,spin,e4a0deae,502714,Q19860904,https://iplt20players.com/players/mitchell-santner
+546,Prayas Barman,Prayas Ray Barman,India,Batter,2002-10-25,right,Right-arm offbreak,spin,441c72ae,1159712,Q56678508,https://iplt20players.com/players/prayas-barman
+547,Jason Behrendorff,Jason Paul Behrendorff,Australia,Bowler,1990-04-20,right,Left-arm fast-medium,pace,4933f499,272477,Q6162006,https://iplt20players.com/players/jason-behrendorff
+548,Alzarri Joseph,Alzarri Shaheim Joseph,West Indies,Bowler,1996-11-20,right,Right-arm fast,pace,b0946605,670031,Q22005697,https://iplt20players.com/players/alzarri-joseph
+549,Scott Kuggeleijn,Scott Christopher Kuggeleijn,New Zealand,Batting all-rounder,1992-01-03,right,Right-arm fast-medium,pace,fef92afc,539548,Q21621744,https://iplt20players.com/players/scott-kuggeleijn
+550,Harry Gurney,Harry Gurney,England,Bowler,1986-10-25,right,Left-arm fast-medium,pace,e412cb64,244639,Q5669335,https://iplt20players.com/players/harry-gurney
+551,Sudhesan Midhun,Sudhesan Midhun,India,Bowler,1994-10-07,right,Right-arm legbreak,spin,ade90de7,1131619,Q47544120,https://iplt20players.com/players/sudhesan-midhun
+552,Siddhesh Lad,Siddhesh Dinesh Lad,India,Batter,1992-05-23,right,Right-arm offbreak,spin,9601c534,422342,Q16224629,https://iplt20players.com/players/siddhesh-lad
+553,Riyan Parag,Riyan Parag Das,India,Batting all-rounder,2001-11-10,right,Right-arm legbreak,spin,04a418e8,1079434,Q28549840,https://iplt20players.com/players/riyan-parag
+554,Joe Denly,Joseph Liam Denly,England,Batting all-rounder,1986-03-16,right,Right-arm legbreak,spin,bdadf7da,12454,Q6209478,https://iplt20players.com/players/joe-denly
+555,Liam Livingstone,Liam Stephen Livingstone,England,Batting all-rounder,1993-08-04,right,Right-arm legbreak,spin,50c6bc2b,403902,Q19968743,https://iplt20players.com/players/liam-livingstone
+556,Milind Kumar,Milind Kumar,India,Batting all-rounder,1991-02-15,right,Right-arm offbreak,spin,b4296080,451947,Q6851881,https://iplt20players.com/players/milind-kumar
+557,Ashton Turner,Ashton James Turner,Australia,Batting all-rounder,1993-01-25,right,Right-arm offbreak,spin,ff1e12a0,500268,Q16225731,https://iplt20players.com/players/ashton-turner
+558,Arshdeep Singh,Arshdeep Singh,India,Bowler,1999-02-05,left,Left-arm fast-medium,pace,244048f6,1125976,Q60734086,https://iplt20players.com/players/arshdeep-singh
+559,Harpreet Brar,Harpreet Brar,India,Bowler,1995-09-16,left,Left-arm orthodox,spin,c05edf8e,1168641,Q63247454,https://iplt20players.com/players/harpreet-brar
+560,Sherfane Rutherford,Sherfane Eviston Rutherford,West Indies,Batting all-rounder,1998-08-15,left,Right-arm fast-medium,pace,d014d5ac,914541,Q29420893,https://iplt20players.com/players/sherfane-rutherford
+561,Prithvi Raj Yarra,Prithvi Raj Yarra,India,Bowler,1998-02-20,left,Left-arm fast-medium,pace,cfa4bd2b,1121579,Q41653297,https://iplt20players.com/players/prithvi-raj-yarra
+562,Oshane Thomas,Oshane Romaine Thomas,West Indies,Bowler,1997-02-18,left,Right-arm fast,pace,c6097d68,914567,Q27888532,https://iplt20players.com/players/oshane-thomas
+563,Anukul Roy,Anukul Sudhakar Roy,India,Batting all-rounder,1998-11-30,left,Left-arm orthodox,spin,e4cdf230,1079839,Q47658716,https://iplt20players.com/players/anukul-roy
+564,Sandeep Warrier,Sankarankutty Sandeep Warrier,India,Bowler,1991-04-04,right,Right-arm fast-medium,pace,cdc6bdba,592735,Q7416089,https://iplt20players.com/players/sandeep-warrier
+565,Prabhsimran Singh,Prabhsimran Singh,India,Wicketkeeper,2000-08-10,right,,,9418198b,1161024,Q60048550,https://iplt20players.com/players/prabhsimran-singh
+566,Anmolpreet Singh,Anmolpreet Singh,India,Batter,1998-03-28,right,Right-arm offbreak,spin,1399b39c,851261,,https://iplt20players.com/players/anmolpreet-singh
+567,James Pattinson,James Lee Pattinson,Australia,Bowler,1990-05-03,left,Right-arm fast,pace,f752db61,272465,Q6141051,https://iplt20players.com/players/james-pattinson
+568,Anrich Nortje,Anrich Arno Nortje,South Africa,Bowler,1993-11-16,right,Right-arm fast,pace,acdc62f5,481979,Q27049102,https://iplt20players.com/players/anrich-nortje
+569,Ravi Bishnoi,Ravi Bishnoi,India,Bowler,2000-09-05,right,Right-arm legbreak,spin,df064e1a,1175441,Q61784610,https://iplt20players.com/players/ravi-bishnoi
+570,Sheldon Cottrell,Sheldon Shane Cottrell,West Indies,Bowler,1989-08-19,right,Left-arm fast-medium,pace,a1d053dd,495551,Q16204822,https://iplt20players.com/players/sheldon-cottrell
+571,Devdutt Padikkal,Devdutt Padikkal,India,Batter,2000-07-07,left,Right-arm offbreak,spin,2c25d4f5,1119026,Q59268573,https://iplt20players.com/players/devdutt-padikkal
+572,Josh Philippe,Joshua Ryan Philippe,Australia,Wicketkeeper,1997-06-01,right,,,39086549,1124282,Q46581038,https://iplt20players.com/players/josh-philippe
+573,Priyam Garg,Priyam K Garg,India,Batter,2000-11-30,right,Right-arm medium,pace,bb965e9a,1070180,Q56678286,https://iplt20players.com/players/priyam-garg
+574,Ruturaj Gaikwad,Ruturaj Dashrat Gaikwad,India,Batter,1997-01-31,right,Right-arm offbreak,spin,45a43fe2,1060380,Q27244464,https://iplt20players.com/players/ruturaj-gaikwad
+575,Yashasvi Jaiswal,Yashasvi Bhupendra Kumar Jaiswal,India,Batter,2001-12-28,left,Right-arm legbreak,spin,6c19c6e5,1151278,Q57586376,https://iplt20players.com/players/yashasvi-jaiswal
+576,Josh Hazlewood,Josh Reginald Hazlewood,Australia,Bowler,1991-01-08,left,Right-arm fast-medium,pace,03806cf8,288284,Q6288970,https://iplt20players.com/players/josh-hazlewood
+577,Kamlesh Nagarkoti,Kamlesh Lachham Nagarkoti,India,Bowler,1999-12-28,right,Right-arm fast,pace,b4f5c2d9,1070188,Q28853758,https://iplt20players.com/players/kamlesh-nagarkoti
+578,Isuru Udana,Isuru Udana Tillakaratna,Sri Lanka,Bowling all-rounder,1988-02-17,right,Left-arm fast-medium,pace,ac5ae4af,328026,Q3529737,https://iplt20players.com/players/isuru-udana
+579,Abdul Samad,Abdul Samad Farooq,India,Batting all-rounder,2001-10-28,right,Right-arm legbreak,spin,8e514b4c,1175485,Q61788067,https://iplt20players.com/players/abdul-samad
+580,Kartik Tyagi,Kartik Tyagi,India,Bowler,2000-11-08,right,Right-arm fast,pace,5d2eea49,1122918,Q41652793,https://iplt20players.com/players/kartik-tyagi
+581,Chris Green,Christopher James Green,Australia,Bowling all-rounder,1993-10-01,right,Right-arm offbreak,spin,19b9f399,787073,Q18686459,https://iplt20players.com/players/chris-green
+582,Narayan Jagadeesan,Narayan Jagadeesan,India,Wicketkeeper,1995-12-24,right,,,bd54eef5,1048813,Q27656753,https://iplt20players.com/players/narayan-jagadeesan
+583,Alex Carey,Alex Tyson Carey,Australia,Wicketkeeper,1991-08-27,left,,,69d03465,326434,Q24005538,https://iplt20players.com/players/alex-carey
+584,Tom Banton,Tom Banton,England,Wicketkeeper,1998-11-11,right,,,25f7b7d6,877051,Q33084528,https://iplt20players.com/players/tom-banton
+585,Lalit Yadav,Lalit Yadav,India,Batting all-rounder,1997-01-03,right,Right-arm offbreak,spin,ad427b5c,930189,Q61453627,https://iplt20players.com/players/lalit-yadav
+586,Tushar Deshpande,Tushar Uday Deshpande,India,Bowler,1995-05-15,left,Right-arm fast-medium,pace,46a9bea1,822553,Q27448027,https://iplt20players.com/players/tushar-deshpande
+587,Shahbaz Ahmed,Shahbaz Ahmed,India,Bowling all-rounder,1994-12-11,left,Left-arm orthodox,spin,f9e6e7ef,1159711,Q56678507,https://iplt20players.com/players/shahbaz-ahmed
+588,Daniel Sams,Daniel Sams,Australia,Bowling all-rounder,1992-10-27,right,Left-arm fast-medium,pace,caf69bf7,826901,Q43379382,https://iplt20players.com/players/daniel-sams
+589,Monu Kumar,Monu Kumar Singh,India,Bowling all-rounder,1994-11-05,right,Right-arm medium,pace,fb24e76c,694209,Q27922546,https://iplt20players.com/players/monu-kumar
+590,Praveen Dubey,Praveen Dubey,India,Bowling all-rounder,1993-07-01,right,Right-arm legbreak,spin,ed5a5510,777515,Q23007810,https://iplt20players.com/players/praveen-dubey
+591,Kyle Jamieson,Kyle Alex Jamieson,New Zealand,Bowler,1994-12-30,right,Right-arm fast-medium,pace,68c56d09,625960,Q20631289,https://iplt20players.com/players/kyle-jamieson
+592,Marco Jansen,Marco Jansen,South Africa,Bowling all-rounder,2000-05-01,right,Left-arm fast,pace,81c36ee9,696401,Q51625991,https://iplt20players.com/players/marco-jansen
+593,Rajat Patidar,Rajat Manohar Patidar,India,Batter,1993-06-01,right,Right-arm offbreak,spin,c740ea83,823703,Q21622335,https://iplt20players.com/players/rajat-patidar
+594,Chetan Sakariya,Chetan Sakariya,India,Bowler,1998-02-28,left,Left-arm fast-medium,pace,2cdce1be,1131754,Q49766209,https://iplt20players.com/players/chetan-sakariya
+595,Jhye Richardson,Jhye Avon Richardson,Australia,Bowler,1996-09-20,right,Right-arm fast,pace,1ee08e9a,774223,Q21622525,https://iplt20players.com/players/jhye-richardson
+596,Shahrukh Khan,Masood Shahrukh Khan,India,Batter,1995-05-27,right,Right-arm offbreak,spin,7dcb9bc9,719719,Q60735705,https://iplt20players.com/players/shahrukh-khan
+597,Riley Meredith,Riley Patrick Meredith,Australia,Bowler,1996-06-21,right,Right-arm fast,pace,64775749,961713,Q28167145,https://iplt20players.com/players/riley-meredith
+598,Virat Singh,Virat Binod Singh,India,Batter,1997-12-08,left,Right-arm offbreak,spin,26d76ad9,720465,Q19899153,https://iplt20players.com/players/virat-singh
+599,Jalaj Saxena,Jalaj Sahai Saxena,India,Batting all-rounder,1986-12-15,right,Right-arm offbreak,spin,249abedf,237199,Q6125841,https://iplt20players.com/players/jalaj-saxena
+600,Lukman Meriwala,Lukman Iqbal Meriwala,India,Bowler,1991-12-11,left,Left-arm fast-medium,pace,d3611425,573930,Q20745047,https://iplt20players.com/players/lukman-meriwala
+601,Ripal Patel,Ripal Vinubhai Patel,India,Batting all-rounder,1995-09-28,right,Right-arm fast-medium,pace,60500956,1201520,Q68427765,https://iplt20players.com/players/ripal-patel
+602,Fabian Allen,Fabian Anthony Allen,West Indies,Batting all-rounder,1995-05-07,right,Left-arm orthodox,spin,b52ffbbd,670013,Q21620729,https://iplt20players.com/players/fabian-allen
+603,Anuj Rawat,Anuj Rawat,India,Wicketkeeper,1999-10-17,left,,,c8f5f961,1123073,Q41689497,https://iplt20players.com/players/anuj-rawat
+604,Dawid Malan,Dawid Johannes Malan,England,Batter,1987-09-03,left,Right-arm legbreak,spin,ad9c32a2,236489,Q5242349,https://iplt20players.com/players/dawid-malan
+605,Srikar Bharat,Kona Srikar Bharat,India,Wicketkeeper,1993-10-03,right,,,44a89551,529436,Q19882309,https://iplt20players.com/players/srikar-bharat
+606,Wanindu Hasaranga,Pinnaduwage Wanindu Hasaranga De Silva,Sri Lanka,Bowling all-rounder,1997-07-29,right,Right-arm legbreak,spin,a97c8ec2,784379,Q22004824,https://iplt20players.com/players/wanindu-hasaranga
+607,Venkatesh Iyer,Venkatesh Rajasekaran Iyer,India,Batting all-rounder,1994-12-25,left,Right-arm medium,pace,a24be938,851403,Q23007839,https://iplt20players.com/players/venkatesh-iyer
+608,Aiden Markram,Aiden Kyle Markram,South Africa,Batter,1994-10-04,right,Right-arm offbreak,spin,6a26221c,600498,Q16236328,https://iplt20players.com/players/aiden-markram
+609,Adil Rashid,Adil Usman Rashid,England,Bowler,1988-02-17,right,Right-arm legbreak,spin,249d60c9,244497,Q4682815,https://iplt20players.com/players/adil-rashid
+610,Ishan Porel,Ishan Chandranath Porel,India,Bowler,1998-09-05,right,Right-arm fast-medium,pace,fdf7491e,967603,Q28839984,https://iplt20players.com/players/ishan-porel
+611,Tim David,Timothy Hays David,Australia,Batter,1996-03-16,right,Right-arm offbreak,spin,f1f99156,892749,Q47009431,https://iplt20players.com/players/tim-david
+612,Nathan Ellis,Nathan Ellis,Australia,Bowler,1994-09-22,right,Right-arm fast-medium,pace,9eb1455b,826915,Q56883327,https://iplt20players.com/players/nathan-ellis
+613,George Garton,George Henry Simmons Garton,England,Batting all-rounder,1997-04-15,left,Left-arm fast-medium,pace,be869ccf,643433,Q23799609,https://iplt20players.com/players/george-garton
+614,Tim Seifert,Tim Louis Seifert,New Zealand,Wicketkeeper,1994-12-14,right,,,4663bd23,625964,Q20745291,https://iplt20players.com/players/tim-seifert
+615,Akash Maharaj Singh,Akash Maharaj Singh,India,Bowler,2002-04-26,right,Left-arm fast-medium,pace,b483905d,1175458,Q74265002,https://iplt20players.com/players/akash-maharaj-singh
+616,Glenn Phillips,Glenn Dominic Phillips,New Zealand,Batting all-rounder,1996-12-06,right,Right-arm offbreak,spin,9a46c4e5,823509,Q22007419,https://iplt20players.com/players/glenn-phillips
+617,Umran Malik,Umran Malik,India,Bowler,1999-11-22,right,Right-arm fast,pace,81c08fa3,1246528,Q104884154,https://iplt20players.com/players/umran-malik
+618,Kuldip Yadav,Kuldip Yadav,India,Bowler,1996-10-15,left,Left-arm fast-medium,pace,030f3089,1206495,Q75489452,https://iplt20players.com/players/kuldip-yadav
+619,Devon Conway,Devon Philip Conway,New Zealand,Wicketkeeper,1991-07-08,left,Right-arm medium,pace,df5a6881,379140,Q20981443,https://iplt20players.com/players/devon-conway
+620,Akash Deep,Akash Deep,India,Bowler,1996-12-15,right,Right-arm fast-medium,pace,0a67aec0,1176959,Q62004095,https://iplt20players.com/players/akash-deep
+621,Odean Smith,Odean Fabian Smith,West Indies,Bowling all-rounder,1996-11-01,right,Right-arm medium,pace,23cca426,820691,Q23761563,https://iplt20players.com/players/odean-smith
+622,Bhanuka Rajapaksa,Pramod Bhanuka Bandara Rajapaksa,Sri Lanka,Wicketkeeper,1991-10-24,left,Right-arm medium,pace,6c882e9a,342619,Q4901051,https://iplt20players.com/players/bhanuka-rajapaksa
+623,Raj Bawa,Raj Angad Bawa,India,Batting all-rounder,2002-11-12,left,Right-arm fast-medium,pace,ba6b2f91,1292502,Q110961086,https://iplt20players.com/players/raj-bawa
+624,Tilak Varma,Namboori Thakur Tilak Varma,India,Batter,2002-11-08,left,Right-arm offbreak,spin,b0482a1d,1170265,Q60286914,https://iplt20players.com/players/tilak-varma
+625,Ayush Badoni,Ayush Badoni,India,Batting all-rounder,1999-12-03,right,Right-arm offbreak,spin,872b03f7,1151270,Q104775951,https://iplt20players.com/players/ayush-badoni
+626,Abhinav Manohar,Abhinav Manohar Sadarangani,India,Batter,1994-09-16,right,Right-arm legbreak,spin,0890552f,778963,Q109672394,https://iplt20players.com/players/abhinav-manohar
+627,Mohsin Khan,Mohsin Khan,India,Bowler,1998-07-15,left,Left-arm fast-medium,pace,c33d8116,1132005,Q48733294,https://iplt20players.com/players/mohsin-khan
+628,Dushmantha Chameera,Pathira Vasan Dushmantha Chameera,Sri Lanka,Bowler,1992-01-11,right,Right-arm fast,pace,327b58d3,552152,Q18921524,https://iplt20players.com/players/dushmantha-chameera
+629,Romario Shepherd,Romario Shepherd,West Indies,Bowling all-rounder,1994-11-26,right,Right-arm fast-medium,pace,c5aef772,677077,Q23761769,https://iplt20players.com/players/romario-shepherd
+630,Dwaine Pretorius,Dwaine Pretorius,South Africa,Bowling all-rounder,1989-03-29,right,Right-arm fast-medium,pace,11614d87,327830,Q20981873,https://iplt20players.com/players/dwaine-pretorius
+631,Mukesh Choudhary,Mukesh Choudhary,India,Bowler,1996-07-06,left,Left-arm fast-medium,pace,765a4731,1125688,Q43388505,https://iplt20players.com/players/mukesh-choudhary
+632,Jitesh Sharma,Jitesh Mohan Sharma,India,Wicketkeeper,1993-10-22,right,,,800d2d97,721867,Q21622841,https://iplt20players.com/players/jitesh-sharma
+633,Vaibhav Arora,Vaibhav Gopal Arora,India,Bowler,1997-12-14,right,Right-arm fast-medium,pace,7c3b3b78,1209292,Q77932286,https://iplt20players.com/players/vaibhav-arora
+634,Dewald Brevis,Dewald Brevis,South Africa,Batter,2003-04-29,right,Right-arm legbreak,spin,844e79d1,1070665,Q109616277,https://iplt20players.com/players/dewald-brevis
+635,Sai Sudharsan,Bhardwaj Sai Sudharsan,India,Batter,2001-10-15,left,Right-arm legbreak,spin,d5130a30,1151288,Q109382106,https://iplt20players.com/players/sai-sudharsan
+636,Darshan Nalkande,Darshan Girish Nalkande,India,Bowling all-rounder,1998-10-04,right,Right-arm fast-medium,pace,cd8d2859,1111917,Q56876986,https://iplt20players.com/players/darshan-nalkande
+637,Maheesh Theekshana,Morawakage Maheesh Theekshana,Sri Lanka,Bowler,2000-08-01,right,Right-arm offbreak,spin,f24c6701,1138316,Q59656519,https://iplt20players.com/players/maheesh-theekshana
+638,Ramandeep Singh,Ramandeep Singh,India,Batting all-rounder,1997-04-13,right,Right-arm medium,pace,be24ead0,1079470,Q28549277,https://iplt20players.com/players/ramandeep-singh
+639,Shashank Singh,Shashank Singh,India,Batting all-rounder,1991-11-21,right,Right-arm medium,pace,26989d80,377534,Q23761526,https://iplt20players.com/players/shashank-singh
+640,Rassie van der Dussen,Hendrik Erasmus van der Dussen,South Africa,Batter,1989-02-07,right,Right-arm legbreak,spin,9948e262,337790,Q21872793,https://iplt20players.com/players/rassie-van-der-dussen
+641,Kuldeep Sen,Kuldeep Rampal Sen,India,Bowler,1996-10-22,right,Right-arm fast,pace,2e78f685,1163695,Q58174384,https://iplt20players.com/players/kuldeep-sen
+642,Suyash Prabhudessai,Suyash S Prabhudessai,India,Batting all-rounder,1997-12-06,right,Right-arm medium,pace,9385de2e,1083851,Q28861584,https://iplt20players.com/players/suyash-prabhudessai
+643,Yash Dayal,Yash Dayal,India,Bowler,1997-12-13,right,Left-arm fast-medium,pace,7210d461,1159720,Q56690540,https://iplt20players.com/players/yash-dayal
+644,Aman Khan,Aman Hakim Khan,India,Bowling all-rounder,1996-11-23,right,Right-arm fast-medium,pace,378daa89,1254269,Q105833616,https://iplt20players.com/players/aman-khan
+645,Obed McCoy,Obed Christopher McCoy,West Indies,Bowler,1997-01-04,left,Left-arm fast-medium,pace,529eb9e0,906783,Q28530119,https://iplt20players.com/players/obed-mccoy
+646,Hrithik Shokeen,Hrithik Shokeen,India,Bowling all-rounder,2000-08-14,right,Right-arm offbreak,spin,0c9652b0,1175423,Q75026474,https://iplt20players.com/players/hrithik-shokeen
+647,Daryl Mitchell,Daryl Joseph Mitchell,New Zealand,Batting all-rounder,1991-05-20,right,Right-arm medium,pace,eade4650,381743,Q21622066,https://iplt20players.com/players/daryl-mitchell
+648,Baba Indrajith,Baba Indrajith,India,Wicketkeeper,1994-07-08,right,Right-arm legbreak,spin,ff1e68fa,477069,Q16844292,https://iplt20players.com/players/baba-indrajith
+649,Harshit Rana,Harshit Pradeep Rana,India,Bowler,2001-12-22,right,Right-arm fast-medium,pace,77b1aa15,1312645,Q111917947,https://iplt20players.com/players/harshit-rana
+650,Kumar Kartikeya,Kumar Kartikeya Shyam Singh,India,Bowler,1997-12-26,right,Left-arm wrist-spin,spin,f6d8a7ab,1159843,Q56809136,https://iplt20players.com/players/kumar-kartikeya
+651,Simarjeet Singh,Simarjeet Singh,India,Bowler,1998-01-17,right,Right-arm fast-medium,pace,30df8c66,1159722,Q56678462,https://iplt20players.com/players/simarjeet-singh
+652,Fazalhaq Farooqi,Fazalhaq Farooqi,Afghanistan,Bowler,2000-09-22,right,Left-arm fast-medium,pace,e9c7f0d0,974175,Q43181870,https://iplt20players.com/players/fazalhaq-farooqi
+653,Karan Sharma,Karan Sunny Sharma,India,Batting all-rounder,1998-10-31,right,Right-arm offbreak,spin,39ed0d2f,1246518,Q105063713,https://iplt20players.com/players/karan-sharma
+654,Ravisrinivasan Sai Kishore,Ravisrinivasan Sai Kishore,India,Bowling all-rounder,1996-11-06,left,Left-arm orthodox,spin,c7a995d3,1048739,Q28939723,https://iplt20players.com/players/ravisrinivasan-sai-kishore
+655,Tristan Stubbs,Tristan Stubbs,South Africa,Wicketkeeper,2000-08-14,right,Right-arm offbreak,spin,85b3fab2,595978,Q82987433,https://iplt20players.com/players/tristan-stubbs
+656,Matheesha Pathirana,Matheesha Pathirana,Sri Lanka,Bowler,2002-12-18,right,Right-arm fast,pace,64839cb3,1194795,Q108196357,https://iplt20players.com/players/matheesha-pathirana
+657,Prashant Solanki,Prashant Hitesh Solanki,India,Bowler,2000-02-22,right,Right-arm legbreak,spin,c695b423,1252337,Q105671092,https://iplt20players.com/players/prashant-solanki
+658,Sanjay Yadav,Ramsingh Sanjay Yadav,India,Bowling all-rounder,1995-05-10,left,Left-arm orthodox,spin,33ffc3dd,1048841,Q29207293,https://iplt20players.com/players/sanjay-yadav
+659,Abhijeet Tomar,Abhijeet Tomar,India,Batter,1995-03-14,right,Right-arm offbreak,spin,aa5d8c9e,1081183,Q47104447,https://iplt20players.com/players/abhijeet-tomar
+660,Prerak Mankad,Prerak Nileshkumar Mankad,India,Batting all-rounder,1994-04-23,right,Right-arm medium,pace,663b5e34,956871,Q23008128,https://iplt20players.com/players/prerak-mankad
+661,Joshua Little,Joshua Little,Ireland,Bowler,1999-11-01,right,Left-arm fast-medium,pace,9061a703,928067,Q26838122,https://iplt20players.com/players/joshua-little
+662,Rajvardhan Hangargekar,Rajvardhan S Hangargekar,India,Bowling all-rounder,2002-11-10,right,Right-arm fast-medium,pace,c3c92b42,1175429,Q104839714,https://iplt20players.com/players/rajvardhan-hangargekar
+663,Kyle Mayers,Kyle R Mayers,West Indies,Batting all-rounder,1992-09-08,left,Right-arm medium,pace,73c18486,348056,Q6451285,https://iplt20players.com/players/kyle-mayers
+664,Mukesh Kumar,Mukesh Kumar,India,Bowler,1993-10-12,right,Right-arm fast-medium,pace,2cffab74,926851,Q21621750,https://iplt20players.com/players/mukesh-kumar
+665,Rahmanullah Gurbaz,Rahmanullah Gurbaz,Afghanistan,Wicketkeeper,2001-11-28,right,,,0bacade8,974087,Q28536845,https://iplt20players.com/players/rahmanullah-gurbaz
+666,Sikandar Raza,Sikandar Raza Butt,Zimbabwe,Batting all-rounder,1986-04-24,right,Right-arm offbreak,spin,26d041c4,299572,Q7513554,https://iplt20players.com/players/sikandar-raza
+667,Arshad Khan,Mohd Arshad Khan,India,Bowling all-rounder,1997-12-20,left,Left-arm medium,pace,12314277,1244751,Q105672068,https://iplt20players.com/players/arshad-khan
+668,Cameron Green,Cameron Green,Australia,Batting all-rounder,1999-06-03,right,Right-arm fast-medium,pace,eaa76d3c,1076713,Q28180521,https://iplt20players.com/players/cameron-green
+669,Harry Brook,Harry Cherrington Brook,England,Batter,1999-02-22,right,Right-arm medium,pace,4ae1755b,911707,Q27914997,https://iplt20players.com/players/harry-brook
+670,Michael Bracewell,Michael Gordon Bracewell,New Zealand,Batting all-rounder,1991-02-14,left,Right-arm offbreak,spin,e38bce7a,326968,Q21620929,https://iplt20players.com/players/michael-bracewell
+671,Nehal Wadhera,Nehal Wadhera,India,Batter,2000-09-04,left,Right-arm legbreak,spin,d1a60072,1151273,Q117399720,https://iplt20players.com/players/nehal-wadhera
+672,Reece Topley,Reece James William Topley,England,Bowler,1994-02-21,right,Left-arm fast-medium,pace,8db7f47f,461632,Q7306588,https://iplt20players.com/players/reece-topley
+673,Yash Thakur,Yash Ravisingh Thakur,India,Bowler,1998-12-28,right,Right-arm fast-medium,pace,4b31f3a3,1070196,Q28840019,https://iplt20players.com/players/yash-thakur
+674,Abishek Porel,Abishek Porel,India,Wicketkeeper,2002-10-17,left,Right-arm offbreak,spin,ad3b6e95,1277545,Q123570905,https://iplt20players.com/players/abishek-porel
+675,Dhruv Jurel,Dhruv Chand Jurel,India,Wicketkeeper,2001-01-21,right,,,bcf325d2,1175488,Q104766914,https://iplt20players.com/players/dhruv-jurel
+676,Matthew Short,Matthew William Short,Australia,Batter,1995-11-08,right,Right-arm offbreak,spin,a90e53ec,605575,Q18128002,https://iplt20players.com/players/matthew-short
+677,Suyash Sharma,Suyash Sharma,India,Bowler,2003-05-15,right,Right-arm legbreak,spin,9440ef41,1350792,Q117459488,https://iplt20players.com/players/suyash-sharma
+678,Sisanda Magala,Sisanda Somila Bruce Magala,South Africa,Bowler,1991-01-07,right,Right-arm fast-medium,pace,8361e524,379776,Q20981693,https://iplt20players.com/players/sisanda-magala
+679,Mohit Rathee,Mohit Rathee,India,Bowling all-rounder,1999-01-13,right,Right-arm legbreak,spin,9a5f2863,1349361,,https://iplt20players.com/players/mohit-rathee
+680,Yash Dhull,Yash Vijay Dhull,India,Batter,2002-11-11,right,Right-arm offbreak,spin,dd7e9b3b,1292498,Q110944806,https://iplt20players.com/players/yash-dhull
+681,Atharva Taide,Atharva Taide,India,Batter,2000-04-26,left,Left-arm orthodox,spin,1ac746c8,1125958,Q56678457,https://iplt20players.com/players/atharva-taide
+682,Vijaykumar Vyshak,Vijaykumar Vyshak,India,Bowler,1997-01-31,right,Right-arm medium,pace,54e52590,777815,Q105657811,https://iplt20players.com/players/vijaykumar-vyshak
+683,Yudhvir Singh Charak,Yudhvir Singh Charak,India,Bowler,1997-09-13,right,Right-arm fast-medium,pace,4885bbe6,1206052,Q85816916,https://iplt20players.com/players/yudhvir-singh-charak
+684,Arjun Tendulkar,Arjun Sachin Tendulkar,India,Bowling all-rounder,1999-09-24,left,Left-arm fast-medium,pace,44aac2f0,1148776,Q22327439,https://iplt20players.com/players/arjun-tendulkar
+685,Duan Jansen,Duan Jansen,South Africa,Bowler,2000-05-01,right,Left-arm fast,pace,8dc152d1,595954,Q60582049,https://iplt20players.com/players/duan-jansen
+686,Noor Ahmad,Noor Ahmad Lakanwal,Afghanistan,Bowler,2005-01-03,right,Left-arm wrist-spin,spin,efc04be7,1182529,Q70442895,https://iplt20players.com/players/noor-ahmad
+687,Naveen-ul-Haq,Naveen-ul-Haq Murid,Afghanistan,Bowler,1999-09-23,right,Right-arm fast-medium,pace,c0c411cb,793447,Q27049259,https://iplt20players.com/players/naveen-ul-haq
+688,Litton Das,Litton Kumer Das,Bangladesh,Wicketkeeper,1994-10-13,right,,,0404d43c,536936,Q6653212,https://iplt20players.com/players/litton-das
+689,Philip Salt,Philip Dean Salt,England,Wicketkeeper,1996-08-28,right,Right-arm offbreak,spin,3d284ca3,669365,Q21030613,https://iplt20players.com/players/philip-salt
+690,Mayank Dagar,Mayank J Dagar,India,Bowling all-rounder,1996-11-11,right,Left-arm orthodox,spin,a457cfb5,942367,Q22958890,https://iplt20players.com/players/mayank-dagar
+691,Abdul Basith,Pappanayil Abdul Basith,India,Bowling all-rounder,1998-10-09,right,Right-arm offbreak,spin,cc777ffa,1287067,Q117467371,https://iplt20players.com/players/abdul-basith
+692,Gurnoor Brar,Gurnoor Singh Brar,India,Bowler,2000-05-25,left,Right-arm fast,pace,99258814,1287033,Q118125232,https://iplt20players.com/players/gurnoor-brar
+693,Akeal Hosein,Akeal Jerome Hosein,West Indies,Bowler,1993-04-25,left,Left-arm orthodox,spin,4d7f517e,530812,Q22005214,https://iplt20players.com/players/akeal-hosein
+694,Shaik Rasheed,Shaik Rasheed,India,Batter,2004-09-24,right,Right-arm legbreak,spin,cbf58a86,1292497,Q115205868,https://iplt20players.com/players/shaik-rasheed
+695,Sonu Yadav,R Sonu Yadav,India,Bowling all-rounder,1999-11-11,right,Right-arm fast-medium,pace,6ab96cc2,1048867,Q104772855,https://iplt20players.com/players/sonu-yadav
+696,Akash Madhwal,Akash Madhwal,India,Bowler,1993-11-25,right,Right-arm fast-medium,pace,4bd09374,1206039,Q73986175,https://iplt20players.com/players/akash-madhwal
+697,Raghav Goyal,Raghav Goyal,India,Bowler,2001-06-20,left,Left-arm wrist-spin,spin,266849c1,1350770,Q124125045,https://iplt20players.com/players/raghav-goyal
+698,Joe Root,Joseph Edward Root,England,Batter,1990-12-30,right,Right-arm offbreak,spin,a343262c,303669,Q3180174,https://iplt20players.com/players/joe-root
+699,Vivrant Sharma,Vivrant Sharma,India,Batting all-rounder,1999-10-30,left,Right-arm legbreak,spin,1b7b0fa7,1252370,Q105613656,https://iplt20players.com/players/vivrant-sharma
+700,Dasun Shanaka,Madagamagamage Dasun Shanaka,Sri Lanka,Batting all-rounder,1991-09-09,right,Right-arm medium,pace,3ff033bb,437316,Q20745304,https://iplt20players.com/players/dasun-shanaka
+701,Sanvir Singh,Sanvir Singh,India,Batting all-rounder,1996-10-12,right,Right-arm medium,pace,b0f2baf4,1132219,Q56809238,https://iplt20players.com/players/sanvir-singh
+702,Nitish Kumar Reddy,Kaki Nitish Kumar Reddy,India,Batting all-rounder,2003-05-26,right,Right-arm fast-medium,pace,aad0c365,1175496,Q83784638,https://iplt20players.com/players/nitish-kumar-reddy
+703,Donovan Ferreira,Donovan Ferreira,South Africa,Wicketkeeper,1998-07-21,right,Right-arm offbreak,spin,f0af99a7,698315,Q56630858,https://iplt20players.com/players/donovan-ferreira
+704,Himanshu Sharma,Himanshu Sharma,India,Bowler,1998-06-06,right,Right-arm legbreak,spin,52294a79,1350761,Q117467380,https://iplt20players.com/players/himanshu-sharma
+705,Subhransu Senapati,Subhranshu Pradeep Senapati,India,Batter,1996-12-30,right,Right-arm medium,pace,0edcb652,1059577,Q27469916,https://iplt20players.com/players/subhransu-senapati
+706,Rachin Ravindra,Rachin Ravindra,New Zealand,Batting all-rounder,1999-11-18,left,Left-arm orthodox,spin,ba5e1069,959767,Q58008279,https://iplt20players.com/players/rachin-ravindra
+707,Sameer Rizvi,Sameer Rizvi,India,Batter,2003-12-06,right,Right-arm offbreak,spin,f89d3b11,1175489,Q83784637,https://iplt20players.com/players/sameer-rizvi
+708,Shai Hope,Shai Diego Hope,West Indies,Wicketkeeper,1993-11-10,right,,,1fc6ef83,581379,Q19787242,https://iplt20players.com/players/shai-hope
+709,Sumit Kumar,Sumit Kumar,India,Bowling all-rounder,1995-12-12,right,Right-arm fast-medium,pace,8998a68f,1159734,Q85804037,https://iplt20players.com/players/sumit-kumar
+710,Tanay Thyagarajan,Tanay Thyagarajan,India,Bowling all-rounder,1995-11-15,left,Left-arm orthodox,spin,f1809c03,1080008,Q49582291,https://iplt20players.com/players/tanay-thyagarajan
+711,Azmatullah Omarzai,Azmatullah Omarzai,Afghanistan,Bowling all-rounder,2000-03-24,right,Right-arm fast-medium,pace,8f6dd463,819429,Q35782848,https://iplt20players.com/players/azmatullah-omarzai
+712,Gerald Coetzee,Gerald Coetzee,South Africa,Bowler,2000-10-02,right,Right-arm fast,pace,3204c99f,596010,Q57313948,https://iplt20players.com/players/gerald-coetzee
+713,Luke Wood,Luke Wood,England,Bowler,1995-08-02,left,Left-arm fast-medium,pace,65b6943c,573170,Q21061579,https://iplt20players.com/players/luke-wood
+714,Nandre Burger,Nandre Burger,South Africa,Bowler,1995-08-11,left,Left-arm fast-medium,pace,465aa633,971349,Q28842106,https://iplt20players.com/players/nandre-burger
+715,Naman Dhir,Naman Dhir,India,Batter,1999-12-31,right,Right-arm offbreak,spin,fffa744b,1287032,Q141658619,https://iplt20players.com/players/naman-dhir
+716,Spencer Johnson,Spencer H Johnson,Australia,Bowler,1995-12-16,left,Left-arm fast,pace,83c3e8e3,1123718,Q42289499,https://iplt20players.com/players/spencer-johnson
+717,Shams Mulani,Shams Zakir Mulani,India,Batting all-rounder,1997-03-13,left,Left-arm orthodox,spin,9d704f6f,1131607,Q47186703,https://iplt20players.com/players/shams-mulani
+718,Kwena Maphaka,Kwena Tshegofatso Maphaka,South Africa,Bowler,2006-04-08,left,Left-arm fast-medium,pace,107c26fb,1294342,Q124448793,https://iplt20players.com/players/kwena-maphaka
+719,Angkrish Raghuvanshi,Angkrish Raghuvanshi,India,Batter,2004-06-05,right,Right-arm offbreak,spin,d7017798,1292495,Q125398830,https://iplt20players.com/players/angkrish-raghuvanshi
+720,Manimaran Siddharth,Manimaran Siddharth,India,Bowler,1998-07-03,right,Left-arm orthodox,spin,cf0ccafa,1151286,Q76118934,https://iplt20players.com/players/manimaran-siddharth
+721,Mayank Yadav,Mayank Prabhu Yadav,India,Bowler,2002-06-17,right,Right-arm fast,pace,b1ad996b,1292563,Q117467395,https://iplt20players.com/players/mayank-yadav
+722,Shubham Dubey,Shubham Badriprasad Dubey,India,Batter,1994-08-27,left,Right-arm offbreak,spin,6b2ff18f,1252585,Q105624244,https://iplt20players.com/players/shubham-dubey
+723,Ashutosh Sharma,Ashutosh Rambabu Sharma,India,Batting all-rounder,1998-09-15,right,Right-arm medium,pace,84d9c311,1131978,Q48733430,https://iplt20players.com/players/ashutosh-sharma
+724,Saurav Chauhan,Saurav Dilipsingh Chauhan,India,Wicketkeeper,2000-05-27,left,Right-arm offbreak,spin,9e7225b0,1287369,Q125133981,https://iplt20players.com/players/saurav-chauhan
+725,Sharath BR,Sharath BR,India,Wicketkeeper,1996-09-28,right,,,c2dd89ea,917231,Q62390123,https://iplt20players.com/players/sharath-br
+726,Jake Fraser-McGurk,Jake Fraser-McGurk,Australia,Batter,2002-04-11,right,Right-arm legbreak,spin,9b6e1b3f,1168049,Q74691629,https://iplt20players.com/players/jake-fraser-mcgurk
+727,Kumar Kushagra,Kumar Kushagra,India,Wicketkeeper,2004-10-23,right,,,57ca01b3,1207295,Q105595817,https://iplt20players.com/players/kumar-kushagra
+728,Keshav Maharaj,Keshav Athmanand Maharaj,South Africa,Bowler,1990-02-07,right,Left-arm orthodox,spin,0b60eb09,267724,Q19968781,https://iplt20players.com/players/keshav-maharaj
+729,Will Jacks,William George Jacks,England,Batting all-rounder,1998-11-21,right,Right-arm offbreak,spin,9caf69a1,897549,Q51879484,https://iplt20players.com/players/will-jacks
+730,Tanush Kotian,Tanush Karunakar Kotian,India,Bowling all-rounder,1998-10-16,right,Right-arm offbreak,spin,5724e517,1125960,Q60194560,https://iplt20players.com/players/tanush-kotian
+731,Shamar Joseph,Shamar Joseph,West Indies,Bowler,1999-08-31,left,Right-arm fast,pace,97290faf,1356971,Q123668847,https://iplt20players.com/players/shamar-joseph
+732,Nuwan Thushara,Ilandari Dewage Nuwan Thushara,Sri Lanka,Bowler,1994-08-06,right,Right-arm fast-medium,pace,ee1b6c27,955235,Q28967914,https://iplt20players.com/players/nuwan-thushara
+733,Lizaad Williams,Lizaad Buyron Williams,South Africa,Bowler,1993-10-01,left,Right-arm fast-medium,pace,a1d95bd8,379887,Q6660453,https://iplt20players.com/players/lizaad-williams
+734,Arshin Kulkarni,Arshin Atul Kulkarni,India,Batting all-rounder,2005-02-15,right,Right-arm fast-medium,pace,2d140b79,1403153,,https://iplt20players.com/players/arshin-kulkarni
+735,Richard Gleeson,Richard James Gleeson,England,Bowler,1987-12-02,right,Right-arm fast-medium,pace,402f8494,473191,Q20876688,https://iplt20players.com/players/richard-gleeson
+736,Manav Suthar,Manav Jagdusakumar Suthar,India,Bowling all-rounder,2002-08-03,left,Left-arm orthodox,spin,025c4400,1175426,Q130427357,https://iplt20players.com/players/manav-suthar
+737,Anshul Kamboj,Anshul Kamboj,India,Bowling all-rounder,2000-12-06,right,Right-arm fast-medium,pace,fcc21ace,1175428,Q130571687,https://iplt20players.com/players/anshul-kamboj
+738,Gulbadin Naib,Gulbadin Naib,Afghanistan,Batting all-rounder,1991-06-04,right,Right-arm fast-medium,pace,9f77963a,352048,Q3232386,https://iplt20players.com/players/gulbadin-naib
+739,Vijayakanth Viyaskanth,Vijayakanth Viyaskanth,Sri Lanka,Bowler,2001-12-05,right,Right-arm legbreak,spin,03a83c50,1153149,Q103821545,https://iplt20players.com/players/vijayakanth-viyaskanth
+740,Vidhwath Kaverappa,Vidhwath Kaverappa,India,Bowler,1999-02-25,right,Right-arm fast-medium,pace,d4d929b0,1155262,Q117466715,https://iplt20players.com/players/vidhwath-kaverappa
+741,Tom Kohler-Cadmore,Tom Kohler-Cadmore,England,Wicketkeeper,1994-08-19,right,Right-arm offbreak,spin,f836b33d,470633,Q16224613,https://iplt20players.com/players/tom-kohler-cadmore
+742,Shivam Singh,Shivam Singh,India,Batting all-rounder,1995-11-25,right,Right-arm offbreak,spin,e1d9ae9c,1380113,,https://iplt20players.com/players/shivam-singh
+743,Aniket Verma,Aniket Umashankar Verma,India,Batter,2002-02-05,right,Right-arm medium,pace,a3b0600d,1409976,Q133820516,https://iplt20players.com/players/aniket-verma
+744,Satyanarayana Raju,Penumatsa Venkata Satyanarayana Raju,India,Bowler,1999-07-10,right,Right-arm fast-medium,pace,c27b5a0e,1392201,Q133500683,https://iplt20players.com/players/satyanarayana-raju
+745,Robin Minz,Robin Minz,India,Wicketkeeper,2002-09-13,left,Left-arm orthodox,spin,bafd0398,1350762,Q123997251,https://iplt20players.com/players/robin-minz
+746,Ryan Rickelton,Ryan David Rickelton,South Africa,Wicketkeeper,1996-07-11,left,,,e66732f8,605661,Q26837948,https://iplt20players.com/players/ryan-rickelton
+747,Vignesh Puthur,Vignesh Puthur,India,Bowler,2001-03-02,right,Left-arm wrist-spin,spin,1e030637,1460388,Q133480897,https://iplt20players.com/players/vignesh-puthur
+748,Digvesh Singh Rathi,Digvesh Singh Rathi,India,Bowler,1999-12-15,right,Right-arm legbreak,spin,13fc5c6d,1460529,,https://iplt20players.com/players/digvesh-singh-rathi
+749,Prince Yadav,Prince Yadav,India,Bowler,2001-12-12,right,Right-arm fast,pace,80b2fb19,1350768,Q135225700,https://iplt20players.com/players/prince-yadav
+750,Tripurana Vijay,Tripurana Vijay,India,Bowling all-rounder,2001-09-05,right,Right-arm offbreak,spin,51ec3919,1292527,Q135256804,https://iplt20players.com/players/tripurana-vijay
+751,Vipraj Nigam,Vipraj Nigam,India,Bowling all-rounder,2004-07-28,right,Right-arm legbreak,spin,5ffc0565,1449074,,https://iplt20players.com/players/vipraj-nigam
+752,Priyansh Arya,Priyansh Arya,India,Batter,2001-09-18,left,Right-arm offbreak,spin,b5797845,1175456,,https://iplt20players.com/players/priyansh-arya
+753,Suryansh Shedge,Suryansh Shedge,India,Batting all-rounder,2003-01-29,right,Right-arm fast-medium,pace,970ddd24,1339698,Q131612442,https://iplt20players.com/players/suryansh-shedge
+754,Manoj Bhandage,Manoj Shivaramsa Bhandage,India,Batting all-rounder,1998-10-05,left,Right-arm fast-medium,pace,e96801ea,1057399,Q61785838,https://iplt20players.com/players/manoj-bhandage
+755,Jamie Overton,Jamie Overton,England,Bowling all-rounder,1994-04-10,right,Right-arm fast,pace,59559bc2,510530,Q6147319,https://iplt20players.com/players/jamie-overton
+756,Wiaan Mulder,Pieter Willem Adriaan Mulder,South Africa,Bowling all-rounder,1998-02-19,right,Right-arm medium,pace,c96f6ac5,698189,Q27107148,https://iplt20players.com/players/wiaan-mulder
+757,Zeeshan Ansari,Zeeshan Ansari,India,Bowler,1999-12-16,right,Right-arm legbreak,spin,36619795,942371,Q41654344,https://iplt20players.com/players/zeeshan-ansari
+758,Ashwani Kumar,Ashwani Kumar,India,Bowler,2001-08-29,left,Left-arm fast-medium,pace,d45c29b1,1209126,Q79053448,https://iplt20players.com/players/ashwani-kumar
+759,Kamindu Mendis,Pasqual Handi Kamindu Dilanka Mendis,Sri Lanka,Batting all-rounder,1998-09-30,left,Right-arm offbreak,spin,08548b13,784373,Q22006833,https://iplt20players.com/players/kamindu-mendis
+760,Corbin Bosch,Corbin Bosch,South Africa,Bowling all-rounder,1994-09-10,right,Right-arm fast-medium,pace,172dff15,594322,Q21620914,https://iplt20players.com/players/corbin-bosch
+761,Eshan Malinga,Kiribathgala Kankanamalage Eshan Malinga Dharmasena,Sri Lanka,Bowler,2001-02-04,left,Right-arm fast-medium,pace,5750bcb4,1306214,Q128216812,https://iplt20players.com/players/eshan-malinga
+762,Himmat Singh,Himmat Singh,India,Batter,1996-11-08,right,Right-arm offbreak,spin,ebcfef83,805235,Q21066639,https://iplt20players.com/players/himmat-singh
+763,Josh Inglis,Joshua Patrick Inglis,Australia,Wicketkeeper,1995-03-04,right,,,989889ff,662235,Q21621530,https://iplt20players.com/players/josh-inglis
+764,Xavier Bartlett,Xavier Bartlett,Australia,Bowler,1998-12-17,right,Right-arm fast-medium,pace,3b53243a,1050545,Q26837653,https://iplt20players.com/players/xavier-bartlett
+765,Vaibhav Sooryavanshi,Vaibhav Sooryavanshi,India,Batter,2011-03-27,left,Left-arm orthodox,spin,470f446b,1408688,Q130390376,https://iplt20players.com/players/vaibhav-sooryavanshi
+766,Ayush Mhatre,Ayush Mhatre,India,Batter,2007-07-16,right,Right-arm offbreak,spin,b2b4f545,1452455,Q131360471,https://iplt20players.com/players/ayush-mhatre
+767,Jacob Bethell,Jacob Graham Bethell,England,Batting all-rounder,2003-10-23,left,Left-arm orthodox,spin,3c55c703,1194959,Q107369365,https://iplt20players.com/players/jacob-bethell
+768,Karim Janat,Karim Janat,Afghanistan,Bowling all-rounder,1998-08-11,right,Right-arm fast-medium,pace,62175638,793467,Q25915989,https://iplt20players.com/players/karim-janat
+769,Ashok Sharma,Ashok Sharma,India,Bowler,2002-06-17,right,Right-arm fast-medium,pace,50c09020,1299879,Q111372964,https://iplt20players.com/players/ashok-sharma
+770,Kunal Singh Rathore,Kunal Singh Rathore,India,Wicketkeeper,2002-10-09,left,Right-arm offbreak,spin,e3851766,1339031,,https://iplt20players.com/players/kunal-singh-rathore
+771,Urvil Patel,Urvil Mukesh Patel,India,Wicketkeeper,1998-10-17,right,,,cf59b3f0,1131570,Q47091232,https://iplt20players.com/players/urvil-patel
+772,Madhav Tiwari,Madhav Tiwari,India,Bowling all-rounder,2003-09-28,right,Right-arm fast-medium,pace,fb5f69e4,1460385,Q135246603,https://iplt20players.com/players/madhav-tiwari
+773,Mitchell Owen,Mitchell J Owen,Australia,Batting all-rounder,2001-09-16,right,Right-arm medium,pace,f2c936d7,1213979,Q104792922,https://iplt20players.com/players/mitchell-owen
+774,Harsh Dubey,Harsh Surendra Dubey,India,Bowling all-rounder,2002-07-23,left,Left-arm orthodox,spin,25228673,1216159,Q105625520,https://iplt20players.com/players/harsh-dubey
+775,William O'Rourke,William ORourke,New Zealand,Bowler,2001-08-06,right,Right-arm fast-medium,pace,cb9b8664,1211825,Q117485056,https://iplt20players.com/players/william-orourke
+776,Sediqullah Atal,Sediqullah Atal,Afghanistan,Batter,2001-08-12,left,,,3c28853f,1161050,Q98955964,https://iplt20players.com/players/sediqullah-atal
+777,Matthew Breetzke,Matthew Paul Breetzke,South Africa,Wicketkeeper,1998-11-03,right,,,35f173a0,595267,Q28736666,https://iplt20players.com/players/matthew-breetzke
+778,Musheer Khan,Musheer Ahmed Naushad Ahmed Khan,India,Batting all-rounder,2005-02-27,right,Left-arm orthodox,spin,d621b427,1316430,Q124409351,https://iplt20players.com/players/musheer-khan
+779,Kusal Mendis,Balapuwaduge Kusal Gimhan Mendis,Sri Lanka,Wicketkeeper,1995-02-02,right,,,5d1e7582,629074,Q20745045,https://iplt20players.com/players/kusal-mendis
+780,Abhinandan Singh,Abhinandan Singh,India,Bowler,1997-03-30,right,Right-arm fast-medium,pace,82c10dac,1449085,,https://iplt20players.com/players/abhinandan-singh
+781,David Payne,David Payne,England,Bowler,1991-02-15,right,Left-arm fast-medium,pace,6c79c098,362710,Q5238457,https://iplt20players.com/players/david-payne
+782,Jacob Duffy,Jacob Andrew Duffy,New Zealand,Bowler,1994-08-02,right,Right-arm fast-medium,pace,dadbdb68,547766,Q16228140,https://iplt20players.com/players/jacob-duffy
+783,Salil Arora,Salil Arora,India,Wicketkeeper,2002-11-07,right,,,d7423da1,1199281,,https://iplt20players.com/players/salil-arora
+784,AM Ghazanfar,Allah Mohammad Ghazanfar,Afghanistan,Bowler,2006-03-20,right,Right-arm offbreak,spin,9ca68676,1326798,Q115733297,https://iplt20players.com/players/am-ghazanfar
+785,Blessing Muzarabani,Blessing Muzarabani,Zimbabwe,Bowler,1996-10-02,right,Right-arm fast-medium,pace,449f4e3c,827051,Q41585980,https://iplt20players.com/players/blessing-muzarabani
+786,Finn Allen,Finnley Hugh Allen,New Zealand,Batter,1999-04-22,right,,,bf74b130,959759,Q45338751,https://iplt20players.com/players/finn-allen
+787,Brijesh Sharma,Brijesh Sharma,India,Bowler,1998-12-16,right,Right-arm medium,pace,133bbd61,1515046,,https://iplt20players.com/players/brijesh-sharma
+788,Kartik Sharma,Kartik Sharma,India,Wicketkeeper,2006-04-26,right,,,7b679de5,1459392,Q137576960,https://iplt20players.com/players/kartik-sharma
+789,Cooper Connolly,Cooper Connolly,Australia,Batting all-rounder,2003-08-22,left,Left-arm orthodox,spin,fe366f34,1210488,Q106560608,https://iplt20players.com/players/cooper-connolly
+790,Mukul Choudhary,Mukul Dalip Choudhary,India,Wicketkeeper,2004-08-06,right,,,1c84109e,1354217,,https://iplt20players.com/players/mukul-choudhary
+791,Pathum Nissanka,Pathum Nissanka,Sri Lanka,Batter,1998-05-18,right,,,8ee36b18,1028655,Q29210519,https://iplt20players.com/players/pathum-nissanka
+792,Shivang Kumar,Shivang Kumar,India,Bowling all-rounder,2002-05-26,right,Left-arm wrist-spin,spin,7b44eb3e,1512089,,https://iplt20players.com/players/shivang-kumar
+793,Prashant Veer,Prashant Ramendra Veer,India,Bowling all-rounder,2005-11-24,left,Left-arm orthodox,spin,e148e6bd,1403197,Q137539461,https://iplt20players.com/players/prashant-veer
+794,Auqib Nabi,Auqib Nabi Dar,India,Bowler,1996-11-04,right,Right-arm medium,pace,7c3c0337,1159732,Q56702420,https://iplt20players.com/players/auqib-nabi
+795,Gurjapneet Singh,Gurjapneet Singh,India,Bowler,1998-11-08,right,Left-arm fast-medium,pace,cc61ee8f,1269869,Q131725565,https://iplt20players.com/players/gurjapneet-singh
+796,George Linde,George Fredrik Linde,South Africa,Batting all-rounder,1991-12-04,left,Left-arm orthodox,spin,e5437608,481875,Q20981677,https://iplt20players.com/players/george-linde
+797,Lhuan-dre Pretorius,Lhuan-dre Gilbert Pretorius,South Africa,Wicketkeeper,2006-03-27,left,,,60aa2db3,1385640,,https://iplt20players.com/players/lhuan-dre-pretorius
+798,Praful Hinge,Praful Prakash Hinge,India,Bowler,2002-01-18,right,Right-arm fast-medium,pace,ece7b6b3,1216167,Q139374684,https://iplt20players.com/players/praful-hinge
+799,Sakib Hussain,Sakib Hussain,India,Bowler,2004-12-14,right,Right-arm fast-medium,pace,280fff14,1340422,Q139342738,https://iplt20players.com/players/sakib-hussain
+800,Mayank Rawat,Mayank Ram Rawat,India,Batting all-rounder,1999-12-04,right,Right-arm offbreak,spin,2b801189,1079847,,https://iplt20players.com/players/mayank-rawat
+801,Yash Raj Punja,Yash Raj Punja,India,Bowler,2006-06-26,right,Right-arm legbreak,spin,02dfebbe,1515186,,https://iplt20players.com/players/yash-raj-punja
+802,Danish Malewar,Danish Vishnu Malewar,India,Batter,2003-10-08,right,Right-arm legbreak,spin,9e6032fa,1421992,,https://iplt20players.com/players/danish-malewar
+803,Krish Bhagat,Krish Bhagat,India,Batting all-rounder,2004-11-06,right,Right-arm fast-medium,pace,e48a4814,1454586,,https://iplt20players.com/players/krish-bhagat
+804,Dilshan Madushanka,LM Dilshan Madushanka,Sri Lanka,Bowler,2000-09-18,right,Left-arm fast-medium,pace,de7d833e,793007,Q87645836,https://iplt20players.com/players/dilshan-madushanka
+805,Ravi Singh,Ravi Singh,India,Wicketkeeper,2001-05-25,left,Right-arm legbreak,spin,548516a6,1461577,,https://iplt20players.com/players/ravi-singh
+806,Sahil Parakh,Sahil Ulhas Parakh,India,Batter,2007-06-07,left,Right-arm legbreak,spin,926c7443,1451028,,https://iplt20players.com/players/sahil-parakh
+807,Raghu Sharma,Raghu Shivam Sharma,India,Bowler,1993-03-11,right,Right-arm legbreak,spin,5b615e7c,1122621,Q41960200,https://iplt20players.com/players/raghu-sharma
+808,Ramakrishna Ghosh,Ramakrishna Shekhar Ghosh,India,Batting all-rounder,1997-08-28,right,Right-arm fast-medium,pace,dee07622,1339053,,https://iplt20players.com/players/ramakrishna-ghosh
+809,Nishant Sindhu,Nishant Sindhu,India,Batting all-rounder,2004-04-09,left,Left-arm orthodox,spin,3cea23da,1292506,Q130742511,https://iplt20players.com/players/nishant-sindhu
+810,Smaran Ravichandran,Smaran Ravichandran,India,Batter,2003-05-05,left,Right-arm offbreak,spin,c1e53c3f,1327722,,https://iplt20players.com/players/smaran-ravichandran
+811,Akshat Raghuwanshi,Akshat Raghuwanshi,India,Batter,2003-09-15,right,,,d8d67045,1300795,Q116983001,https://iplt20players.com/players/akshat-raghuwanshi
+812,Ben Dwarshuis,Benjamin James Dwarshuis,Australia,Bowler,1994-06-23,left,Left-arm fast-medium,pace,e1b9f3a9,679567,Q27663191,https://iplt20players.com/players/ben-dwarshuis
+813,Saurabh Dubey,Saurabh Rajendraprasad Dubey,India,Bowler,1998-01-23,right,Left-arm fast-medium,pace,11061889,1206492,Q75029936,https://iplt20players.com/players/saurabh-dubey
+814,Sushant Mishra,Sushant Samirkumar Mishra,India,Bowler,2000-12-23,left,Left-arm fast-medium,pace,92500ad5,1175457,Q109986898,https://iplt20players.com/players/sushant-mishra
+815,Tejasvi Dahiya,Tejasvi Singh Dahiya,India,Wicketkeeper,2002-04-18,right,Right-arm offbreak,spin,f12fe2a1,1460372,,https://iplt20players.com/players/tejasvi-dahiya
+816,Jordan Cox,Jordan Matthew Cox,England,Wicketkeeper,2000-10-21,right,,,ff154ecd,1112537,Q63348356,https://iplt20players.com/players/jordan-cox
+817,Ajay Jadav Mandal,Ajay Jadav Mandal,India,Bowling all-rounder,1996-02-25,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/ajay-jadav-mandal
+818,Aman Rao Perala,Aman Rao Perala,India,Batter,2004-06-02,right,,,,,,https://iplt20players.com/players/aman-rao-perala
+819,Amit Kumar,Amit Kumar,India,Bowler,2002-11-02,right,Right-arm legbreak,spin,,,,https://iplt20players.com/players/amit-kumar
+820,Atharva Ankolekar,Atharva Vinod Ankolekar,India,Bowling all-rounder,2000-09-26,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/atharva-ankolekar
+821,Brydon Carse,Brydon Alexander Carse,England,Bowler,1995-07-31,right,Right-arm fast,pace,,,,https://iplt20players.com/players/brydon-carse
+822,Connor Esterhuizen,Connor Esterhuizen,South Africa,Wicketkeeper,2001-05-31,right,,,,,,https://iplt20players.com/players/connor-esterhuizen
+823,Daksh Kamra,Daksh Kamra,India,Bowling all-rounder,2003-01-09,right,Right-arm legbreak,spin,,,,https://iplt20players.com/players/daksh-kamra
+824,Dian Forrester,Dian Forrester,South Africa,Batting all-rounder,2000-06-07,left,Right-arm fast,pace,,,,https://iplt20players.com/players/dian-forrester
+825,Emanjot Chahal,Emanjot Singh Chahal,India,Bowling all-rounder,2004-08-17,right,Left-arm orthodox,spin,,,,https://iplt20players.com/players/emanjot-chahal
+826,Harnoor Pannu,Harnoor Singh Pannu,India,Batter,2003-01-30,left,Right-arm legbreak,spin,,,,https://iplt20players.com/players/harnoor-pannu
+827,Jack Edwards,Jack Edwards,Australia,Bowling all-rounder,2000-04-19,right,Right-arm medium,pace,,,,https://iplt20players.com/players/jack-edwards
+828,Kanishk Chouhan,Kanishk Chouhan,India,Bowling all-rounder,2006-09-26,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/kanishk-chouhan
+829,Krains Fuletra,Krains Bhaveshbhai Fuletra,India,Bowler,2004-06-19,right,Left-arm wrist-spin,spin,,,,https://iplt20players.com/players/krains-fuletra
+830,Luvnith Sisodia,Luvnith Sujith Sisodia,India,Wicketkeeper,2000-01-15,left,,,,,,
+831,Macneil Noronha,Macneil Hadley Noronha,India,Batting all-rounder,2001-09-23,right,Right-arm offbreak,spin,,,,
+832,Mangesh Yadav,Mangesh Yadav,India,Bowling all-rounder,2002-10-10,left,Left-arm fast-medium,pace,,,,https://iplt20players.com/players/mangesh-yadav
+833,Mohammed Salahuddin Izhar,Mohammed Salahuddin Izhar,India,Bowler,2004-01-01,right,Left-arm fast-medium,pace,,,,https://iplt20players.com/players/mohammed-salahuddin-izhar
+834,Naman Tiwari,Naman Tiwari,India,Bowler,2005-11-08,left,Left-arm fast-medium,pace,,,,https://iplt20players.com/players/naman-tiwari
+835,Onkar Tukaram Tarmale,Onkar Tukaram Tarmale,India,Bowler,2002-08-22,right,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/onkar-tukaram-tarmale
+836,Pyla Avinash,Pyla Avinash,India,Batter,2000-07-07,right,Right-arm fast-medium,pace,,,,
+837,RS Ambrish,,India,All-rounder,2007-05-28,left,Right-arm medium-fast,pace,,,,https://iplt20players.com/players/rs-ambrish
+838,Rehan Ahmed,Rehan Ahmed,England,Bowling all-rounder,2004-08-13,right,Right-arm legbreak,spin,,,,
+839,Ruchit Ahir,Ruchit Ahir,India,Wicketkeeper,2000-10-28,right,,,,,,https://iplt20players.com/players/ruchit-ahir
+840,Sarthak Ranjan,Sarthak Ranjan,India,Batter,1996-09-25,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/sarthak-ranjan
+841,Satvik Deswal,Satvik Deswal,India,Bowling all-rounder,2007-03-23,left,Left-arm wrist-spin,spin,,,,https://iplt20players.com/players/satvik-deswal
+842,Vicky Ostwal,Vicky Kanhaiya Ostwal,India,Bowler,2002-09-01,right,Left-arm orthodox,spin,,,,https://iplt20players.com/players/vicky-ostwal
+843,Vihaan Malhotra,Vihaan Malhotra,India,Batting all-rounder,2007-01-01,left,Right-arm offbreak,spin,,,,https://iplt20players.com/players/vihaan-malhotra
+844,Vishal Nishad,Vishal Nishad,India,Bowler,2005-04-01,right,Right-arm legbreak,spin,,,,https://iplt20players.com/players/vishal-nishad
+845,Zakary Foulkes,Zakary Glen Foulkes,New Zealand,Bowling all-rounder,2002-06-05,right,Right-arm medium,pace,,,,https://iplt20players.com/players/zakary-foulkes
+846,Mahli Beardman,Mahli Beardman,Australia,Bowler,2005-08-31,right,Right-arm fast-medium,pace,b5a12740,1393948,Q124540932,https://iplt20players.com/players/mahli-beardman
+847,Sonny Baker,Sonny Baker,England,Bowler,2003-03-13,right,Right-arm fast-medium,pace,78c12883,1191192,Q107641119,https://iplt20players.com/players/sonny-baker
+849,Bevon Jacobs,Bevon-John Jacobs,New Zealand,Batter,2002-05-06,right,Right-arm fast-medium,pace,972f217b,1410577,Q124079798,https://iplt20players.com/players/bevon-jacobs
+857,Nathan Smith,Nathan Gregory Smith,New Zealand,Bowling all-rounder,1998-07-15,right,Right-arm fast-medium,pace,05b1aef8,959771,Q24005445,https://iplt20players.com/players/nathan-smith
+865,Nikhil Chaudhary,Nikhil Chaudhary,Australia,Bowling all-rounder,1996-05-04,right,Right-arm offbreak,spin,1f84183a,1079380,Q28549275,https://iplt20players.com/players/nikhil-chaudhary
+885,Benny Howell,Benny Howell,England,Batting all-rounder,1988-10-05,right,Right-arm medium,pace,,,,
+886,Aniruddha Joshi,Aniruddha Ashok Joshi,India,Bowling all-rounder,1987-11-07,right,Right-arm offbreak,spin,,,,
+887,Ben Duckett,Ben Matthew Duckett,England,Batter,1994-10-17,left,Right-arm offbreak,spin,5f26f677,521637,,
+888,Bavanaka Sandeep,Bavanaka Parameswar Sandeep,India,Batting all-rounder,1992-04-25,left,Left-arm orthodox,spin,,,,
+889,Bandaru Ayyappa,Bandaru Satyanarayana Murty Ayyappa,India,Bowler,1992-10-27,right,Right-arm medium,pace,,,,
+890,Baltej Singh,Baltej Singh Dhanda,India,Bowler,1990-11-04,right,Right-arm medium,pace,,,,
+891,Mehdi Hassan,Syed Mehdi Hassan,India,Bowler,1990-02-03,left,Left-arm orthodox,spin,,,,
+892,Manzoor Dar,Manzoor Dar,India,Batter,1974-07-02,right,,,,,,
+893,Chama V Milind,Chama V Milind,India,Bowler,1994-09-04,left,Left-arm medium,pace,,,,
+894,Jatin Saxena,Jatin Sahay Saxena,India,Batting all-rounder,1982-08-04,right,Right-arm legbreak,spin,,,,
+895,Ankush Bains,Ankush Katkar Singh Bains,India,Wicketkeeper,1995-12-16,right,,,,,,
+896,Chamika Karunaratne,Chamika Karunaratne,Sri Lanka,Bowling all-rounder,1996-05-29,right,Right-arm fast-medium,pace,fb3e0d39,623695,,
+897,Pankaj Jaswal,Pankaj Pawan Jaiswal,India,Bowler,1995-09-20,right,Right-arm fast-medium,pace,,,,
+898,Ravikumar Samarth,Ravikumar Samarth,India,Batter,1993-01-22,right,Right-arm offbreak,spin,,,,
+899,Writtick Chatterjee,Writtick Bijoy Chatterjee,India,Batting all-rounder,1992-09-28,right,Right-arm offbreak,spin,,,,
+900,Cameron Delport,Cameron Scott Delport,South Africa,Batting all-rounder,1989-05-12,left,Right-arm medium,pace,,,,
+901,Ashwin Hebbar,Kattingeri Ashwin Hebbar,India,Batter,1995-11-15,right,Right-arm medium,pace,,,,https://iplt20players.com/players/ashwin-hebbar
+902,Tanmay Agarwal,Tanmay Dharamchand Agarwal,India,Batter,1995-05-03,left,Right-arm legbreak,spin,,,,
+903,Saurabh Kumar,Saurabh Kumar,India,Bowling all-rounder,1993-05-01,left,Left-arm orthodox,spin,,,,
+904,MD Nidheesh,Mattakandathil Dinesan Nidheesh,India,Bowler,1991-05-05,right,Right-arm medium,pace,,,,https://iplt20players.com/players/md-nidheesh
+905,Pavan Deshpande,Pavan Uday Deshpande,India,Batting all-rounder,1989-09-16,left,Right-arm offbreak,spin,,,,
+906,Kshitiz Sharma,Kshitiz Sharma,India,Batter,1990-04-21,right,Right-arm medium,pace,,,,
+907,Chaitanya Bishnoi,Chaitanya Bishnoi,United States of America,Batting all-rounder,1994-08-25,left,Left-arm orthodox,spin,,,,
+908,Sayan Ghosh,Sayan Sankar Ghosh,India,Bowler,1992-09-16,right,Right-arm medium,pace,,,,https://iplt20players.com/players/sayan-ghosh
+909,Mohammed Azharuddeen,Mohammed Azharuddeen,India,Wicketkeeper,1994-03-22,right,,,,,,https://iplt20players.com/players/mohammed-azharuddeen
+910,Zahir Khan,Zahir Khan Pakteen,Afghanistan,Bowler,1998-12-20,left,Left-arm wrist-spin,spin,,,,
+911,Samarth Vyas,Samarth Bipin Vyas,India,Batter,1995-11-28,right,Right-arm legbreak,spin,,,,
+912,Kanishk Seth,Kanishk Kapil Seth,India,Bowler,1997-11-04,right,Left-arm medium,pace,,,,
+913,Shubham Ranjane,Shubham Subhash Ranjane,United States of America,Batting all-rounder,1994-03-26,right,Right-arm medium,pace,6c7a68d0,554701,,
+914,Hari Nishanth,Chezhian Harinishanth,India,Batter,1996-08-16,left,Right-arm offbreak,spin,,,,
+915,Upendra Yadav,Upendra Diwansingh Yadav,India,Wicketkeeper,1996-10-08,right,,,,,,
+916,Sharad Lumba,Sharad Rajinder Lumba,United States of America,Batter,1989-09-10,right,Right-arm offbreak,spin,,,,
+917,Tajinder Dhillon,Tajinder Singh Dhillon,United States of America,Bowling all-rounder,1992-05-25,right,Right-arm offbreak,spin,,,,
+918,Tajinder Singh,Tajinder Singh,India,Batter,,right,,,,,,
+919,Manjot Kalra,Manjot Kalra,India,Batter,1999-01-15,left,Right-arm medium,pace,,,,
+920,Utkarsh Singh,Utkarsh Rajiv Singh,India,Bowling all-rounder,1998-05-07,left,Right-arm offbreak,spin,,,,https://iplt20players.com/players/utkarsh-singh
+921,Jhathavedh Subramanyan,Jhathavedh Subramanyan,India,Bowler,1999-09-16,right,Right-arm legbreak,spin,,,,https://iplt20players.com/players/jhathavedh-subramanyan
+922,Pratham Singh,Pratham Singh,India,Batting all-rounder,1992-08-31,left,Right-arm offbreak,spin,,,,
+923,Agnivesh Ayachi,Agnivesh Chandrashekar Ayachi,India,Bowler,1995-06-15,right,Right-arm medium,pace,,,,
+924,Krishnan Shrijith,Krishnan Lakshmanan Shrijith,India,Wicketkeeper,1996-08-12,left,,,,,,
+925,Aaron Hardie,Aaron Mark Hardie,Australia,Batting all-rounder,1999-01-07,right,Right-arm fast-medium,pace,d405c0d5,1124283,,
+926,Aryaman Birla,Aryaman Vikram Birla,India,Batter,1997-07-09,left,Left-arm orthodox,spin,,,,
+927,Aryan Juyal,Aryan Juyal,India,Wicketkeeper,2001-11-11,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/aryan-juyal
+928,Harishankar Reddy,Maramreddy Harishankar Reddy,India,Bowler,1998-06-02,right,Right-arm medium,pace,,,,
+929,Gus Atkinson,Angus Alexander Patrick Atkinson,England,Bowling all-rounder,1998-01-19,right,Right-arm fast-medium,pace,70d57519,1039481,,
+930,Dominic Drakes,Dominic C Drakes,West Indies,Bowler,1998-02-06,left,Left-arm fast-medium,pace,34b332d3,906749,,
+931,Anunay Singh,Anunay Narayan Singh,India,Bowling all-rounder,1993-01-03,right,Right-arm medium,pace,,,,
+932,Shivalik Sharma,Shivalik Sunil Sharma,India,Batting all-rounder,1998-11-28,left,Right-arm legbreak,spin,,,,
+933,Yuvraj Chaudhary,Yuvraj Chaudhary,India,Batting all-rounder,2001-10-06,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/yuvraj-chaudhary
+934,Abid Mushtaq,Abid Mushtaq Mangnoo,India,Bowling all-rounder,1997-01-17,left,Left-arm orthodox,spin,,,,
+935,Digvijay Deshmukh,Digvijay Rajkumar Deshmukh,India,Bowler,1998-04-12,right,Right-arm fast-medium,pace,,,,
+936,Akash Vashist,Akash Vashist,India,Bowler,1994-12-17,left,Left-arm orthodox,spin,,,,
+937,Prince Balwant Rai,Prince Balwant Rai Singh,India,Bowling all-rounder,1999-05-05,right,Right-arm legbreak,spin,,,,
+938,Rahul Buddhi,Rahul Ravinder Buddhi,India,Batting all-rounder,1997-09-20,left,Right-arm offbreak,spin,,,,
+939,Bhagath Varma,Kanumuri Bhagath Varma,India,Bowling all-rounder,1998-09-21,right,Right-arm offbreak,spin,,,,
+940,Ansh Patel,Ansh Pradipkumar Patel,India,Bowling all-rounder,2002-02-19,right,Left-arm wrist-spin,spin,,,,
+941,Shubham Garhwal,Shubham Shankar Garhwal,India,Batting all-rounder,1995-05-14,left,Left-arm orthodox,spin,,,,
+942,Aneeshwar Gautam,Aneeshwar Gautam Gautam,India,Batting all-rounder,2003-01-16,left,Left-arm orthodox,spin,,,,
+943,Ramesh Kumar,Ramesh Kumar,India,Bowling all-rounder,1999-01-01,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/ramesh-kumar
+944,Shivam Singh,Shivam Singh,India,Batter,1996-11-18,right,Right-arm offbreak,spin,,,,
+945,Rajan Kumar,Rajan Kumar,India,Bowler,1996-07-08,left,Left-arm fast-medium,pace,,,,
+946,Avinash Singh,Avinash Singh,India,Bowler,1998-07-05,right,Right-arm fast-medium,pace,,,,
+947,Manvanth Kumar L,Manvanth Kumar L,India,Bowling all-rounder,2004-01-11,left,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/manvanth-kumar-l
+948,Aravelly Avanish,Aravelly Avanish,India,Wicketkeeper,2005-06-02,left,,,,,,
+949,Swastik Chikara,Swastik Surender Chhikara,India,Batter,2005-04-03,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/swastik-chikara
+950,Prince Choudhary,Prince Choudhary,India,Bowler,1999-09-29,right,Right-arm legbreak,spin,,,,
+951,Vishwanath Singh,Vishwanath Pratap Singh,India,Batter,1998-06-18,right,Right-arm offbreak,spin,,,,
+952,Andre Siddarth C,Andre Siddarth C,India,Batter,2006-08-28,right,,,,,,
+953,Vansh Bedi,Vansh Bedi,India,Wicketkeeper,2002-12-23,right,,,,,,
+957,Pukhraj Mann,Pukhraj Mann,India,Batter,2001-06-07,left,Right-arm offbreak,spin,,,,https://iplt20players.com/players/pukhraj-mann
+958,Uday Saharan,Uday Pratap Saharan,India,Batting all-rounder,2004-09-08,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/uday-saharan
+961,Sukhdeep Singh Bajwa,,India,All-rounder,2000-11-11,right,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/sukhdeep-singh-bajwa
+962,Vikalp Tiwari,Vikalp Tiwari,India,Batting all-rounder,2009-09-24,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/vikalp-tiwari
+964,SDNV Prasad,,India,Wicketkeeper,2003-11-01,left,,,,,,https://iplt20players.com/players/sdnv-prasad
+965,Siddharth Joon,Siddharth Joon,India,Wicketkeeper,2006-08-11,left,,,,,,https://iplt20players.com/players/siddharth-joon
+967,Abhilash Shetty,Abhilash Shetty,India,Bowler,1998-06-06,left,Left-arm fast-medium,pace,,,,https://iplt20players.com/players/abhilash-shetty
+969,Pratyush Kumar,,India,Bowler,2007-09-10,right,Right-arm fast,pace,,,,https://iplt20players.com/players/pratyush-kumar
+970,Raj Limbani,Raj Limbani,India,Bowling all-rounder,2005-02-02,left,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/raj-limbani
+971,Badal Rawat,Badal Rawat,India,Bowler,2009-01-10,right,Left-arm orthodox,spin,,,,https://iplt20players.com/players/badal-rawat
+972,Bailapudi Yeswanth,Bailapudi Yeswanth,India,Bowler,2005-03-19,right,Right-arm legbreak,spin,,,,https://iplt20players.com/players/bailapudi-yeswanth
+974,Kartik Chadha,Kartik Chadha,India,Batting all-rounder,2004-01-08,left,Right-arm legbreak,spin,,,,https://iplt20players.com/players/kartik-chadha
+975,Shivam Shukla,Shivam Shukla,India,Bowler,1995-12-11,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/shivam-shukla
+976,Dan Lawrence,Daniel William Lawrence,England,Batting all-rounder,1997-07-12,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/dan-lawrence
+977,James Coles,James Coles,England,Batting all-rounder,2004-04-02,right,Left-arm orthodox,spin,,,,https://iplt20players.com/players/james-coles
+980,Kodimela Himateja,Kodimela Madhusudhan Himateja,India,Batter,2001-09-06,left,Right-arm offbreak,spin,,,,https://iplt20players.com/players/kodimela-himateja
+983,Md Kounain Quraishi,Md Kounain Quraishi,India,Bowling all-rounder,2002-09-29,right,Right-arm offbreak,spin,,,,https://iplt20players.com/players/md-kounain-quraishi
+985,Samant Jakhar,Samant Jakhar,India,Batter,2004-01-28,right,Right-arm medium,pace,,,,https://iplt20players.com/players/samant-jakhar
+993,Vivek Shelar,Vivek Raghunath Shelar,India,Batter,2000-03-11,left,Right-arm fast,pace,,,,https://iplt20players.com/players/vivek-shelar
+1002,Paul Walter,Paul Ian Walter,England,Batting all-rounder,1994-05-28,left,Left-arm medium,pace,,,,https://iplt20players.com/players/paul-walter
+1003,Rahul Kumar,,India,Batter,2007-05-01,left,Right-arm offbreak,spin,,,,https://iplt20players.com/players/rahul-kumar
+1007,Kartik Yadav,Kartik Yadav,India,Bowler,2006-11-01,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/kartik-yadav
+1019,Navpreet Singh,Navpreet Singh,India,Bowler,2002-03-18,right,Right-arm medium,pace,,,,https://iplt20players.com/players/navpreet-singh
+1042,Aryaman Singh,,India,All-rounder,2002-04-30,right,Left-arm orthodox,spin,,,,https://iplt20players.com/players/aryaman-singh
+1052,JJ Basson,JJ Basson,South Africa,Batting all-rounder,2008-04-07,left,Left-arm medium,pace,,,,https://iplt20players.com/players/jj-basson
+1065,Sairaj Patil,Sairaj Bipin Patil,India,Batting all-rounder,1996-10-31,right,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/sairaj-patil
+1085,Divyansh Joshi,Divyansh joshi,India,Batting all-rounder,2001-09-24,right,Right-arm medium,pace,,,,https://iplt20players.com/players/divyansh-joshi
+1100,Yash Rathod,Yash Vijay Rathod,India,Batter,2000-05-16,left,Left-arm orthodox,spin,,,,https://iplt20players.com/players/yash-rathod
+1106,Rohan Rana,Rohan Rana,India,Bowling all-rounder,2002-01-12,right,Right-arm fast-medium,pace,,,,https://iplt20players.com/players/rohan-rana
+1109,Nahid Rana,,Bangladesh,Bowler,2002-10-02,right,Right-arm fast,pace,,,,https://iplt20players.com/players/nahid-rana

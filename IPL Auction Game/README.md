@@ -12,8 +12,8 @@ No backend needed. Rooms are saved in the browser's **localStorage** and sync li
 ## Deploy (all three are static hosting — no build command)
 | Host | Steps |
 |---|---|
-| **Netlify** | Drag the folder onto app.netlify.com/drop, or connect the repo. Publish dir: `.` (see `netlify.toml`) |
-| **Vercel** | `npx vercel --prod` in this folder (framework: Other, no build command, output dir `.`) |
+| **Netlify** | Deploy the repository root. The root `netlify.toml` publishes `IPL Auction Game`. |
+| **Vercel** | Deploy the repository root. The root `vercel.json` serves the static app entry. |
 | **Render** | New → **Static Site** → Build command: *(empty)* → Publish directory: `.` |
 
 ## Features

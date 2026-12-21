@@ -23,7 +23,7 @@ No backend needed. Rooms are saved in the browser's **localStorage** and sync li
 - Sets (Marquee → Batters → Keepers → All-rounders → Pacers → Spinners → Uncapped), **accelerated round** for unsold players
 - Watchlist alerts, chat, emoji reactions, sound effects, confetti
 - Host controls: pause/resume, sell now, skip, end; automatic **host failover**
-- Results: best-XI team ratings, leaderboard, bargains/overpays, full **season + playoff simulation**
+- Results: best-XI team ratings, leaderboard, bargains/overpays, full **season + playoff simulation**; the trade window opens automatically when an auction finishes or is ended early, in solo and room games
 
 ## Customise
 - Data: `assets/*.csv` (real 2018–2027 retentions, auction results, player stats). Run the generator to rebuild `js/seasons.js`; ratings blend each player's price and previous-season stats.

@@ -204,7 +204,7 @@ function saveAuctionToHistory(s) {
   if (!s || !s.meta) return;
   const id = s.meta.code + '_' + (s.meta.startedAt || Date.now());
   const h = historyLoad();
-  if (h.some(e => e.id === id)) return;             // already saved
+  if (h.some(e => e.id === id)) return id;
 
   const st = s.meta.settings;
   // Flatten squads: { teamId: { playerId: priceLakh } }
@@ -519,10 +519,11 @@ function onState(s) {
   if (!s || !s.meta) { if (state) { toast('Room closed', 'warn'); leaveCleanup(); state = null; show('home'); } return; }
   if (s.meta.year) applySeason(s.meta.year);
   const first = !state; state = s;
+  const auctionEnded = s.meta.status === 'done' && (first || ui.status !== s.meta.status);
   if (first || ui.status !== s.meta.status) {
     ui.status = s.meta.status;
     show(s.meta.status === 'lobby' ? 'lobby' : s.meta.status === 'live' ? 'auction' : 'results');
-    if (s.meta.status === 'live') { ui.pid = null; ui.feed = []; ui._actSeeded = false; actCount = 0; const af = $('#activityFeed'); if (af) af.innerHTML = ''; }
+    if (s.meta.status === 'live') { ui.pid = null; ui.feed = []; ui._actSeeded = false; ui._histSaved = false; ui._lastHistId = null; actCount = 0; const af = $('#activityFeed'); if (af) af.innerHTML = ''; }
     if (s.meta.status === 'done') { ui.resultsFor = null; }
     // show/hide mid-auction trade button
     const abt = $('#btnAuctionTrade'); if (abt) abt.style.display = s.meta.status === 'done' && ui._lastHistId ? '' : 'none';
@@ -531,6 +532,7 @@ function onState(s) {
   if (s.meta.status === 'lobby') renderLobby(s);
   else if (s.meta.status === 'live') renderAuction(s);
   else renderResults(s);
+  if (auctionEnded && ui._lastHistId) openTradeScreen(ui._lastHistId);
   processReactions(s);
 }
 

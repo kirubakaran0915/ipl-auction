@@ -14,7 +14,7 @@ function saveAuctionToHistory(s) {
   if (!s || !s.meta) return;
   const id = s.meta.code + '_' + (s.meta.startedAt || Date.now());
   const h = historyLoad();
-  if (h.some(e => e.id === id)) return;             // already saved
+  if (h.some(e => e.id === id)) return id;
 
   const st = s.meta.settings;
   // Flatten squads: { teamId: { playerId: priceLakh } }

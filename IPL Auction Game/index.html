@@ -300,7 +300,8 @@
       </button>
       <button data-act="tab" data-tab="squad">My Squad</button>
       <button data-act="tab" data-tab="upnext">Up Next</button>
-      <button data-act="tab" data-tab="settings">Chat &amp; Settings</button>
+      <button data-act="tab" data-tab="settings"><span class="tab-label-full">Chat &amp; Settings</span><span class="tab-label-short">Chat</span></button>
+      <button data-act="tab" data-tab="trade">Trade</button>
     </div>
 
     <!-- activity feed -->
@@ -319,6 +320,9 @@
       <div id="inAuctionSettings" style="margin-bottom:12px"></div>
       <div class="chat-list" id="chatAuction" style="max-height:280px;min-height:80px"></div>
     </div>
+
+    <!-- trade window becomes available when the auction ends -->
+    <div class="tab-body" id="tab-trade"></div>
 
   </div><!-- /auction-page -->
 

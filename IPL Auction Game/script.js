@@ -760,7 +760,7 @@ function renderAuction(s) {
   const c = s.cur, st = s.meta.settings, order = orderOf(s), mt = myTeam(s);
   $('#roomCode').textContent = s.meta.solo ? 'SOLO' : s.meta.code;
   $('#progress').textContent = `Player ${Math.min((s.idx || 0) + 1, order.length)} of ${order.length}${s.round === 2 ? ' · Accelerated' : ''}`;
-  renderSquadTab(s); renderUpNext(s); renderChat(s, $('#chatAuction')); renderHostCtl(s);
+  renderSquadTab(s); renderUpNext(s); renderTradeTab(s); renderChat(s, $('#chatAuction')); renderHostCtl(s);
   // seed activity feed from log if first render
   if (!ui._actSeeded && s.log) {
     ui._actSeeded = true;
@@ -900,6 +900,15 @@ function renderUpNext(s) {
   const w = [...ui.watch].filter(id => PMAP[id] && !(s.sold || {})[id] && order.indexOf(id) > idx).length;
   setHTML($('#tab-upnext'), `<div class="hint">Watchlist: ${w} upcoming target${w === 1 ? '' : 's'}</div>` + (rows.join('') || '<div class="empty">That’s the last player!</div>'));
 }
+function renderTradeTab(s) {
+  const action = isHost()
+    ? '<button class="btn primary" data-act="endauction"><span class="complete-auction-full">Complete Auction &amp; Open Trade</span><span class="complete-auction-short">Complete &amp; Trade</span></button>'
+    : '';
+  const message = isHost()
+    ? 'Complete the auction whenever you are ready. The 30-minute trade window opens right after.'
+    : 'The trade window opens for everyone when the host completes the auction.';
+  setHTML($('#tab-trade'), `<div class="card auction-trade-card"><div class="h-label">Post-auction trades</div><p>${message}</p>${action}</div>`);
+}
 function renderSold(s) {
   const l = Object.values(s.log || {}).sort((a, b) => b.t - a.t).slice(0, 40).map(e => {
     if (e.k === 'sold') { const [n, t, pr] = e.m.split('|'); return `<div class="sold-row">${badge(t)} <span><b>${esc(n)}</b></span><em>${fmt(+pr)}</em></div>`; }
@@ -925,7 +934,7 @@ function renderHostCtl(s) {
   if (!host) return setHTML($('#hostCtl'), '');
   const paused = s.cur && s.cur.state === 'paused';
   const solo = s.meta.solo, pa = `<button class="btn sm" data-act="${paused ? 'resume' : 'pause'}">${paused ? 'Resume' : 'Pause'}</button>`;
-  setHTML($('#hostCtl'), (solo ? '' : '<span class="crown">Host</span>') + pa + (solo ? '' : '<button class="btn sm" data-act="hammer">Sell now</button><button class="btn sm" data-act="skip">Skip</button>') + '<button class="btn sm danger" data-act="endauction">End</button>');
+  setHTML($('#hostCtl'), (solo ? '' : '<span class="crown">Host</span>') + pa + (solo ? '' : '<button class="btn sm" data-act="hammer">Sell now</button><button class="btn sm" data-act="skip">Skip</button>') + '<button class="btn sm danger complete-auction-btn" data-act="endauction" title="Complete auction" aria-label="Complete Auction"><span class="complete-auction-full">Complete Auction</span><span class="complete-auction-short">Complete</span></button>');
 }
 function processReactions(s) {
   Object.entries(s.react || {}).forEach(([u, r]) => { if ((ui.reactSeen[u] || 0) < r.t) { ui.reactSeen[u] = r.t; if (u !== me.uid || true) floatEmoji(r.e, r.n); } });
@@ -1305,7 +1314,7 @@ const actions = {
   resume: () => store.tx('cur', c => { if (!c || c.state !== 'paused') return; c.state = 'bidding'; c.endsAt = now() + (c.rem || 5000); c.openAt = Math.min(c.openAt, now()); return c; }),
   hammer: () => store.tx('cur', c => { if (!c || c.state !== 'bidding' || !c.bidder) return; c.endsAt = now(); return c; }),
   skip: () => store.tx('cur', c => { if (!c || (c.state !== 'bidding' && c.state !== 'paused')) return; c.bidder = null; c.endsAt = now(); c.state = 'bidding'; return c; }),
-  endauction: () => { if (confirm('End the auction now and see results?')) store.update({ 'meta/status': 'done' }); },
+  endauction: () => { if (!isHost()) return; if (confirm('Complete the auction now and open the trade window?')) store.update({ 'meta/status': 'done' }); },
   share: () => navigator.clipboard?.writeText(resultsText(state)).then(() => toast('Results copied', 'good')),
   again: () => { const u = { 'meta/status': 'lobby', cur: null, unsold: null, sold: null, log: null, order: null, idx: 0, 'meta/seed': Math.floor(Math.random() * 2 ** 31) }; TEAMS.forEach(t => { u[`teams/${t.id}/on`] = false; u[`teams/${t.id}/sq`] = null; u[`teams/${t.id}/purse`] = state.meta.settings.purse; }); store.update(u); },
   // Dashboard

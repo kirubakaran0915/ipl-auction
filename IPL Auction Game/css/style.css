@@ -207,12 +207,16 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .reacts button:hover{transform:translateY(-2px)}
 
 .auction-tabs{display:flex;border-bottom:2px solid var(--ink);background:var(--paper)}
-.auction-tabs button{flex:1;padding:10px 4px;font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);border-bottom:4px solid transparent;margin-bottom:-2px;display:flex;align-items:center;justify-content:center;gap:6px}
+.auction-tabs button{flex:1;min-width:0;padding:10px 4px;font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);border-bottom:4px solid transparent;margin-bottom:-2px;display:flex;align-items:center;justify-content:center;gap:6px}
 .auction-tabs button:hover{color:var(--ink)}
 .auction-tabs button.on{color:var(--ink);border-color:var(--red)}
+.tab-label-short{display:none}
 .tab-badge{background:var(--red);color:#fff;font-family:var(--body);font-size:11px;font-weight:700;padding:0 6px;border-radius:9px}
 .tab-body{padding:12px 16px;display:none}
 .tab-body.on{display:block}
+.auction-trade-card{text-align:center;max-width:560px;margin:4px auto;padding:18px}
+.auction-trade-card p{color:var(--ink2);margin:10px 0 14px}
+.complete-auction-short{display:none}
 
 .activity-line{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .al-icon{flex-shrink:0;min-width:38px;display:flex;justify-content:center}
@@ -327,6 +331,13 @@ select:disabled{background:var(--paper2);color:var(--dim)}
   .champ-banner h2{font-size:24px}
   .room-code-box b{font-size:46px}
   .modal-box{padding:16px}
+}
+@media(max-width:560px){
+  .auction-tabs button{font-size:12px;letter-spacing:.2px;gap:3px}
+  .tab-label-full{display:none}
+  .tab-label-short{display:inline}
+  .complete-auction-full{display:none}
+  .complete-auction-short{display:inline}
 }
 [hidden]{display:none!important}
 

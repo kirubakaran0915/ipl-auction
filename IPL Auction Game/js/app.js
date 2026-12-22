@@ -226,24 +226,52 @@ function renderYears() {
   setHTML($('#yearsBody'), (mini ? MINI_YEARS : MEGA_YEARS).map(y =>
     `<button class="ycard" data-act="pickyear" data-year="${y}">${y}<small>${mini ? 'Mini auction' : 'Mega auction'}</small></button>`).join(''));
 }
-function retentionsHtml(res) {
-  return TEAMS.filter(t => res.lists[t.id]).map(t => {
+function retentionsHtml(res, filterTid) {
+  const teams = TEAMS.filter(t => res.lists[t.id] && (!filterTid || t.id === filterTid));
+  if (!teams.length) return '<div class="empty" style="padding:24px 0;text-align:center">No retained players for this team.</div>';
+  return teams.map(t => {
     const list = res.lists[t.id] || [];
     const spent = list.reduce((a, x) => a + x.price, 0);
-    const rows = list.map(x => { const p = PMAP[x.id]; return p ? `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}</span><b>${fmt(x.price)}</b></div>` : ''; }).join('');
-    return `<div class="retcard" style="--c1:${t.c1};--c2:${t.c2}"><div class="rthead">${badge(t.id)}<div><b>${t.name}</b><small>${list.length} retained · ${fmt(spent)}</small></div></div>${rows || '<div class="empty">No retentions</div>'}</div>`;
+    const rows = list.map(x => {
+      const p = PMAP[x.id];
+      return p ? `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}</span><b>${fmt(x.price)}</b></div>` : '';
+    }).join('');
+    return `<div class="retcard" style="--c1:${t.c1};--c2:${t.c2}">
+      <div class="rthead">${badge(t.id)}<div><b>${t.name}</b><small>${list.length} retained · ${fmt(spent)}</small></div></div>
+      ${rows || '<div class="empty">No retentions</div>'}
+    </div>`;
   }).join('');
 }
+
+function renderRetFilterRow(res, filterTid) {
+  const activeTids = TEAMS.filter(t => res.lists[t.id] && (res.lists[t.id] || []).length > 0);
+  const pills = [`<button class="ret-filter-pill${!filterTid ? ' active' : ''}" data-act="filterRetTeam" data-tid="">All teams</button>`]
+    .concat(activeTids.map(t =>
+      `<button class="ret-filter-pill${filterTid === t.id ? ' active' : ''}" data-act="filterRetTeam" data-tid="${t.id}" style="--c1:${t.c1};--c2:${t.c2}">${badge(t.id)} <span>${esc(t.name)}</span></button>`
+    )).join('');
+  setHTML($('#retFilterRow'), pills);
+}
+
+function applyRetFilter(res, filterTid) {
+  const grid = $('#retentionBody');
+  if (!grid) return;
+  grid.classList.toggle('single', !!filterTid);
+  setHTML(grid, retentionsHtml(res, filterTid));
+}
+
 function renderRetentionScreen() {
+  if (ui.retFilter === undefined) ui.retFilter = '';
   const res = resolveRetentions(ui.mode, ui.year);
   $('#retTitle').textContent = `${modeLabel(ui.mode)} Auction ${ui.year}`;
   $('#retSummary').innerHTML = `<b>${res.excl.size}</b> players retained across the franchises · <b>${res.pool.length}</b> players go under the hammer` + (res.missing.length ? ` · not in this game's pool: ${res.missing.map(esc).join(', ')}` : '');
-  setHTML($('#retentionBody'), retentionsHtml(res));
+  renderRetFilterRow(res, ui.retFilter);
+  applyRetFilter(res, ui.retFilter);
   const pool = res.pool.map(id => PMAP[id]).sort((x, y) => y.r - x.r);
   $('#poolTitle').textContent = `Players in the auction (${pool.length})`;
   setHTML($('#poolBody'), pool.map(p => `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}${p.os ? ' <small>' + p.nat + '</small>' : ''}</span><b>${p.r} · ${fmt(p.base)}</b></div>`).join(''));
   $('#btnGoLobby').textContent = ui.flow === 'create' ? 'Create room with this auction →' : 'Start solo auction vs AI →';
 }
+
 function showRetentions() {
   const s = state; if (!s) return;
   const res = resolveRetentions(s.meta.mode, s.meta.year);
@@ -1030,8 +1058,14 @@ function rulesModal() {
 const actions = {
   solo: () => openModeFlow('solo'), create: () => openModeFlow('create'),
   pickmode: d => { ui.mode = d.mode; renderYears(); show('years'); },
-  pickyear: d => { ui.year = +d.year; renderRetentionScreen(); show('retention'); },
+  pickyear: d => { ui.year = +d.year; ui.retFilter = ''; renderRetentionScreen(); show('retention'); },
   backmode: () => show('mode'), backyears: () => show('years'), cancelmode: () => show('home'),
+  filterRetTeam: d => {
+    ui.retFilter = d.tid || '';
+    const res = resolveRetentions(ui.mode, ui.year);
+    renderRetFilterRow(res, ui.retFilter);
+    applyRetFilter(res, ui.retFilter);
+  },
   golobby: () => ui.flow === 'create' ? createRoom() : startSolo(),
   showret: showRetentions,
   join: () => joinRoom(), leave: () => { if (confirm('Leave this room?')) leaveRoom(); },

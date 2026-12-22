@@ -799,15 +799,22 @@ function squadPlayersOf(entry, tid) {
   return Object.entries(entry.squads[tid] || {}).map(([pid, price]) => ({ p: PMAP[+pid], price: +price })).filter(x => x.p).sort((a, b) => b.p.r - a.p.r);
 }
 
+function isAiTeam(entry, tid) {
+  // A team is AI if it has no human owner recorded in the history entry
+  const owners = entry.owners || {};
+  return !owners[tid];
+}
+
 function renderTradeSquads(entry, myTid, open) {
   const activeTids = Object.keys(entry.squads);
   setHTML($('#tradeSquadsList'), activeTids.map(tid => {
     const t = TEAM_BY_ID[tid]; if (!t) return '';
     const players = squadPlayersOf(entry, tid);
     const isMe = tid === myTid;
+    const isAi = isAiTeam(entry, tid) && !isMe;
     return `<div class="trade-squad-card${isMe ? ' open' : ''}" id="tscard-${tid}">
       <div class="trade-squad-header" data-act="toggleSquad" data-tid="${tid}">
-        ${badge(tid)}<span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : ''}</span>
+        ${badge(tid)}<span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : isAi ? ' <em style="font-size:11px;font-weight:400">🤖 AI</em>' : ''}</span>
         <span class="tsh-count">${players.length}p</span>
         <span class="tsh-chevron">▶</span>
       </div>
@@ -844,8 +851,21 @@ function renderProposeForm(entry, myTid, open) {
   const otherTeams = Object.keys(entry.squads).filter(t => t !== myTid);
   setHTML($('#tradeTeamPick'), otherTeams.map(tid => {
     const t = TEAM_BY_ID[tid]; if (!t) return '';
-    return `<button class="tt-btn${tradeState.selectedTeam === tid ? ' selected' : ''}" data-act="selectTradeTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}</button>`;
+    const ai = isAiTeam(entry, tid);
+    return `<button class="tt-btn${tradeState.selectedTeam === tid ? ' selected' : ''}${ai ? ' ai-team' : ''}" data-act="selectTradeTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
   }).join(''));
+
+  // AI note when an AI team is selected
+  const aiSelected = tradeState.selectedTeam && isAiTeam(entry, tradeState.selectedTeam);
+  const aiNoteEl = $('#tradeAiNote');
+  if (aiNoteEl) {
+    if (aiSelected) {
+      aiNoteEl.style.display = '';
+      aiNoteEl.textContent = '🤖 This is an AI team — your proposal will be auto-evaluated and responded to instantly based on player ratings and team needs.';
+    } else {
+      aiNoteEl.style.display = 'none';
+    }
+  }
 
   // Request picker (selected team's players)
   if (tradeState.selectedTeam) {
@@ -859,8 +879,70 @@ function renderProposeForm(entry, myTid, open) {
 
   // Hint
   const canSend = tradeState.offerIds.length > 0 && tradeState.selectedTeam && tradeState.requestIds.length > 0;
-  $('#tradeProposeHint').textContent = canSend ? `Ready to propose: ${tradeState.offerIds.length} player${tradeState.offerIds.length > 1 ? 's' : ''} → ${tradeState.requestIds.length} player${tradeState.requestIds.length > 1 ? 's' : ''}` : 'Select players to offer, pick a team, then pick what you want.';
+  const aiTarget = tradeState.selectedTeam && isAiTeam(entry, tradeState.selectedTeam);
+  $('#tradeProposeHint').textContent = canSend
+    ? `Ready to propose: ${tradeState.offerIds.length} player${tradeState.offerIds.length > 1 ? 's' : ''} → ${tradeState.requestIds.length} player${tradeState.requestIds.length > 1 ? 's' : ''}${aiTarget ? ' (AI will respond instantly)' : ''}`
+    : 'Select players to offer, pick a team, then pick what you want.';
   const btn = $('#btnSendTrade'); if (btn) btn.disabled = !canSend;
+}
+
+/* AI evaluates a trade proposal and auto-accepts or declines it.
+   Decision logic: accept if the total rating of received players >= offered players × threshold,
+   also weighing role diversity and overseas balance. */
+function aiRespondToProposal(histId, propId) {
+  const entry = historyGet(histId);
+  if (!entry) return;
+  const prop = (entry.proposals || []).find(p => p.id === propId);
+  if (!prop || prop.status !== 'pending') return;
+
+  const aiTid = prop.toTeam;   // AI is the receiver
+  const offered   = prop.offered.map(id => PMAP[id]).filter(Boolean);   // what human gives AI
+  const requested = prop.requested.map(id => PMAP[id]).filter(Boolean); // what human wants from AI
+
+  if (!offered.length || !requested.length) {
+    proposalResolve(histId, propId, false);
+    return;
+  }
+
+  // Sum of ratings
+  const sumRating = arr => arr.reduce((a, p) => a + (p.r || 0), 0);
+  const offeredRating   = sumRating(offered);
+  const requestedRating = sumRating(requested);
+
+  // AI accepts if the trade is fair (what it receives ≥ 90% of what it gives away)
+  // AND it's not dumping a highly rated player (>88) for a lesser one
+  const fairnessRatio = requestedRating > 0 ? offeredRating / requestedRating : 0;
+  const starProtection = requested.some(p => (p.r || 0) >= 88) && offeredRating < requestedRating;
+
+  // Role-need bonus: AI slightly favours accepting if it needs the offered role
+  const aiSquad = Object.keys(entry.squads[aiTid] || {}).map(id => PMAP[+id]).filter(Boolean);
+  const roleCounts = { B: 0, W: 0, A: 0, P: 0, S: 0 };
+  aiSquad.forEach(p => { if (roleCounts[p.role] !== undefined) roleCounts[p.role]++; });
+  const needBonus = offered.some(p => {
+    const lo = { B: 5, W: 2, A: 4, P: 5, S: 3 }[p.role] || 4;
+    return (roleCounts[p.role] || 0) < lo;
+  }) ? 0.06 : 0;
+
+  // Threshold: AI requires at least 90% value back (plus need bonus can nudge it)
+  const threshold = 0.90 - needBonus;
+  const accept = !starProtection && fairnessRatio >= threshold;
+
+  // Small delay so it feels like the AI is "thinking"
+  const delay = 800 + Math.floor(Math.random() * 1200);
+  setTimeout(() => {
+    const ok = proposalResolve(histId, propId, accept);
+    if (!ok) return;
+    const aiTeamName = (TEAM_BY_ID[aiTid] || {}).name || aiTid;
+    if (accept) {
+      toast(`🤖 <b>${esc(aiTeamName)}</b> accepted your trade! ✓`, 'good');
+    } else {
+      const reason = starProtection
+        ? `protecting a star player`
+        : `the offer wasn't valuable enough`;
+      toast(`🤖 <b>${esc(aiTeamName)}</b> declined — ${reason}.`, 'warn');
+    }
+    renderTradeScreen();
+  }, delay);
 }
 
 function renderReleasePicker(entry, myTid, open) {
@@ -1034,7 +1116,14 @@ const actions = {
     const prop = proposalCreate(histId, myTeam, selectedTeam, [...offerIds], [...requestIds]);
     if (!prop) return toast('Could not create proposal', 'bad');
     tradeState.offerIds = []; tradeState.requestIds = []; tradeState.selectedTeam = null;
-    toast('Proposal sent!', 'good');
+    // If the target team is AI, auto-respond
+    const entry = historyGet(histId);
+    if (entry && isAiTeam(entry, selectedTeam)) {
+      toast('📨 Proposal sent to AI team — waiting for response…', '');
+      aiRespondToProposal(histId, prop.id);
+    } else {
+      toast('Proposal sent!', 'good');
+    }
     renderTradeScreen();
   },
   acceptProp: d => {

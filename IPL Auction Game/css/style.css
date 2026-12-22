@@ -187,9 +187,9 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .bid-btn-main:disabled{background:var(--line);color:var(--dim);cursor:not-allowed}
 .bid-btn-main.leading{background:#cfe3d3;color:var(--green2)}
 
-.timer-btns-row{display:flex;gap:5px;padding:7px 16px;align-items:center;border-bottom:1px solid var(--line)}
+.timer-btns-row{display:flex;gap:5px;padding:7px 16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .timer-btns-row>span{font-size:12px;color:var(--dim);margin-right:4px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
-#timerBtns{display:flex;gap:5px}
+#timerBtns{display:flex;gap:5px;flex-wrap:wrap}
 .tbtn{padding:2px 10px;border-radius:3px;font-size:13px;font-weight:600;background:#fff;border:1.5px solid var(--line2);color:var(--ink2);cursor:pointer}
 .tbtn:hover:not(:disabled){border-color:var(--ink)}
 .tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -277,7 +277,7 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .champ-banner small{letter-spacing:2px;font-weight:600}
 .champ-banner h2{font-size:32px;color:var(--red);margin:2px 0;font-weight:800;text-transform:uppercase}
 .trophy-icon{font-family:var(--disp);font-size:54px;font-weight:800;line-height:1;color:var(--ink)}
-.results-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .results-grid .card h3{font-size:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid var(--ink)}
 .lb-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer}
 .lb-row:hover{background:var(--paper2)}.lb-row.me{background:#fbe9d0}
@@ -331,6 +331,15 @@ select:disabled{background:var(--paper2);color:var(--dim)}
   .champ-banner h2{font-size:24px}
   .room-code-box b{font-size:46px}
   .modal-box{padding:16px}
+  /* topbar: allow wrapping but constrain height expansion */
+  .topbar{padding:4px 10px;gap:5px}
+  .topbar .btn.sm{padding:3px 8px;font-size:12px}
+  /* trade responsive */
+  .trade-cols{grid-template-columns:1fr}
+  .dash-card{grid-template-columns:1fr}
+  .dash-actions{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .trade-timer-wrap{padding:3px 8px}
+  .trade-timer{font-size:17px}
 }
 @media(max-width:560px){
   .auction-tabs button{font-size:12px;letter-spacing:.2px;gap:3px}
@@ -374,8 +383,8 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 /* ============================================================
    TRADE WINDOW SCREEN
    ============================================================ */
-.trade-wrap{max-width:1200px;margin:0 auto;padding:16px 18px 60px}
-.trade-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;margin-top:14px}
+.trade-wrap{max-width:980px;margin:0 auto;padding:16px 18px 60px}
+.trade-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:14px}
 .trade-squads-col{display:flex;flex-direction:column;gap:10px}
 .trade-action-col{display:flex;flex-direction:column;gap:0}
 
@@ -400,7 +409,7 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .tsh-count{font-size:12px;color:var(--dim)}
 .tsh-chevron{font-size:12px;color:var(--dim);transition:.15s}
 .trade-squad-card.open .tsh-chevron{transform:rotate(90deg)}
-.trade-squad-body{display:none;padding:8px 14px 12px}
+.trade-squad-body{display:none;padding:8px 14px 12px;max-height:360px;overflow-y:auto}
 .trade-squad-card.open .trade-squad-body{display:block}
 .ts-player{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid var(--line);gap:8px}
 .ts-player:last-child{border-bottom:0}
@@ -421,9 +430,15 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .tp-chip .rm{font-size:11px;opacity:.7;margin-left:2px}
 
 .trade-team-pick{display:flex;flex-wrap:wrap;gap:6px}
-.tt-btn{padding:5px 12px;border:2px solid var(--line);border-radius:3px;font-size:13px;font-weight:700;cursor:pointer;transition:.12s;text-transform:uppercase;letter-spacing:.5px}
+.tt-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:2px solid var(--line);border-radius:3px;font-size:13px;font-weight:700;cursor:pointer;transition:.12s;text-transform:uppercase;letter-spacing:.5px}
 .tt-btn:hover{border-color:var(--ink);background:var(--paper2)}
 .tt-btn.selected{border-color:var(--blue);background:var(--blue);color:#fff}
+.tt-btn.ai-team{border-color:var(--gold);color:var(--gold)}
+.tt-btn.ai-team:hover{border-color:var(--ink);background:var(--paper2);color:var(--ink)}
+.tt-btn.ai-team.selected{border-color:var(--blue);background:var(--blue);color:#fff}
+
+/* AI trade request note */
+.ai-trade-note{font-size:12px;padding:7px 10px;border-radius:3px;background:#fff8e6;border:1.5px solid #f0c040;color:#7a5800;margin-top:8px;line-height:1.5}
 
 /* proposals list */
 .prop-card{background:var(--paper2);border:1.5px solid var(--line);border-radius:3px;padding:12px 14px;margin-bottom:8px}

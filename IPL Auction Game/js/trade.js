@@ -33,6 +33,7 @@ function saveAuctionToHistory(s) {
     createdAt:  s.meta.startedAt || Date.now(),
     myTeam:     _histMyTeam(s),
     squads,
+    owners:     _histOwners(s),
     purses:     Object.fromEntries(TEAMS.map(t => [t.id, (s.teams[t.id] || {}).purse || 0])),
     tradeOpen:  true,
     tradeExpiry: Date.now() + 30 * 60 * 1000,     // 30 min window
@@ -48,6 +49,15 @@ function _histMyTeam(s) {
   if (!uid) return null;
   const t = TEAMS.find(t => { const ts = (s.teams || {})[t.id]; return ts && ts.owner === uid; });
   return t ? t.id : null;
+}
+function _histOwners(s) {
+  // record which teamIds had a real human owner (uid → teamId mapping, stored as teamId → true)
+  const owners = {};
+  TEAMS.forEach(t => {
+    const ts = (s.teams || {})[t.id];
+    if (ts && ts.owner) owners[t.id] = true;
+  });
+  return owners;
 }
 
 function historyGet(id) { return historyLoad().find(e => e.id === id) || null; }

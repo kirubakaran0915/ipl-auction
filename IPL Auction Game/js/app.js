@@ -605,26 +605,22 @@ function renderUpNext(s) {
 }
 /* ============================================================
    LIVE IN-AUCTION TRADE SYSTEM
-   Works directly off the live `state` object (no localStorage snapshot).
-   Proposals are stored under state.trades / state.tradeProposals so every
-   participant sees them in real-time via the existing store subscription.
+   Simple, single-panel design. Works off live state directly.
    ============================================================ */
 const liveTrade = {
-  myTeam:       null,   // tid the user is acting as (auto-filled from myTeam(s))
-  selectedTeam: null,   // counterparty team selected in step 2
-  offerIds:     [],     // player ids (numbers) the user is offering
-  requestIds:   [],     // player ids the user wants back
-  releaseIds:   [],     // player ids to release (no return)
+  myTeam:      null,  // tid of the team the user is acting as
+  targetTeam:  null,  // tid of team to trade with
+  offerIds:    [],    // pids the user offers
+  wantIds:     [],    // pids the user wants back
 };
 
-function ltReset() {
-  liveTrade.selectedTeam = null;
-  liveTrade.offerIds     = [];
-  liveTrade.requestIds   = [];
-  liveTrade.releaseIds   = [];
+function ltReset(keepTeam) {
+  if (!keepTeam) liveTrade.myTeam = null;
+  liveTrade.targetTeam = null;
+  liveTrade.offerIds   = [];
+  liveTrade.wantIds    = [];
 }
 
-/* Get a team's current players from live state */
 function ltPlayersOf(s, tid) {
   const sq = (s.teams[tid] || {}).sq || {};
   return Object.entries(sq)
@@ -633,268 +629,252 @@ function ltPlayersOf(s, tid) {
     .sort((a, b) => b.p.r - a.p.r);
 }
 
-/* Is a team AI-controlled in live state? */
 function ltIsAi(s, tid) {
   const ts = s.teams[tid] || {};
   return !ts.owner || ts.bot === true;
 }
 
-/* AI auto-evaluates and responds to a live trade proposal */
+/* AI evaluates and responds to a live proposal */
 function ltAiRespond(s, prop) {
-  const aiTid     = prop.toTeam;
+  const aiTid   = prop.toTeam;
   const offered   = prop.offered.map(id => PMAP[id]).filter(Boolean);
   const requested = prop.requested.map(id => PMAP[id]).filter(Boolean);
   if (!offered.length || !requested.length) {
     store.update({ [`tradeProposals/${prop.id}/status`]: 'declined', [`tradeProposals/${prop.id}/resolvedAt`]: now() });
     return;
   }
-  const sum = arr => arr.reduce((a, p) => a + (p.r || 0), 0);
-  const ratio    = sum(offered) / Math.max(1, sum(requested));
+  const sum    = arr => arr.reduce((a, p) => a + (p.r || 0), 0);
+  const ratio  = sum(offered) / Math.max(1, sum(requested));
   const starLock = requested.some(p => (p.r || 0) >= 88) && sum(offered) < sum(requested);
   const aiSquad  = ltPlayersOf(s, aiTid);
-  const roles    = { B:0,W:0,A:0,P:0,S:0 };
+  const roles    = { B: 0, W: 0, A: 0, P: 0, S: 0 };
   aiSquad.forEach(x => { if (roles[x.p.role] !== undefined) roles[x.p.role]++; });
-  const needBonus = offered.some(p => (roles[p.role]||0) < ({B:5,W:2,A:4,P:5,S:3}[p.role]||4)) ? 0.06 : 0;
-  const accept = !starLock && ratio >= 0.90 - needBonus;
+  const needBonus = offered.some(p => (roles[p.role] || 0) < ({ B:5,W:2,A:4,P:5,S:3 }[p.role] || 4)) ? 0.06 : 0;
+  const accept    = !starLock && ratio >= 0.90 - needBonus;
+  const aiName    = (TEAM_BY_ID[aiTid] || {}).name || aiTid;
 
   setTimeout(() => {
     if (accept) {
-      // Build the squad updates: swap players between teams
       const upd = {};
       prop.offered.forEach(pid => {
         upd[`teams/${prop.fromTeam}/sq/${pid}`] = null;
-        upd[`teams/${aiTid}/sq/${pid}`] = prop.offeredPrices[pid] || 0;
+        upd[`teams/${aiTid}/sq/${pid}`] = (prop.prices || {})[pid] || 0;
       });
       prop.requested.forEach(pid => {
         upd[`teams/${aiTid}/sq/${pid}`] = null;
-        upd[`teams/${prop.fromTeam}/sq/${pid}`] = prop.requestedPrices[pid] || 0;
+        upd[`teams/${prop.fromTeam}/sq/${pid}`] = (prop.reqPrices || {})[pid] || 0;
       });
       upd[`tradeProposals/${prop.id}/status`]     = 'accepted';
       upd[`tradeProposals/${prop.id}/resolvedAt`] = now();
-      upd[`tradeDone/${prop.id}`] = { ...prop, status:'accepted', at: now() };
+      upd[`tradeDone/${prop.id}`] = { ...prop, status: 'accepted', at: now() };
       store.update(upd);
-      toast(`🤖 <b>${esc((TEAM_BY_ID[aiTid]||{}).name||aiTid)}</b> accepted your trade! ✓`, 'good');
+      toast(`🤖 <b>${esc(aiName)}</b> accepted your trade! ✓`, 'good');
     } else {
-      store.update({
-        [`tradeProposals/${prop.id}/status`]:     'declined',
-        [`tradeProposals/${prop.id}/resolvedAt`]: now(),
-      });
-      const reason = starLock ? 'protecting a star player' : 'the offer wasn\'t valuable enough';
-      toast(`🤖 <b>${esc((TEAM_BY_ID[aiTid]||{}).name||aiTid)}</b> declined — ${reason}.`, 'warn');
+      store.update({ [`tradeProposals/${prop.id}/status`]: 'declined', [`tradeProposals/${prop.id}/resolvedAt`]: now() });
+      toast(`🤖 <b>${esc(aiName)}</b> declined — ${starLock ? 'protecting a star' : 'not a fair deal'}.`, 'warn');
     }
   }, 800 + Math.floor(Math.random() * 1200));
 }
 
 function renderTradeTab(s) {
-  const mt     = liveTrade.myTeam || myTeam(s);
-  liveTrade.myTeam = mt;   // keep in sync when squad changes
+  /* Sync myTeam with the user's actual team if not yet set */
+  const realTeam = myTeam(s);
+  if (realTeam && !liveTrade.myTeam) liveTrade.myTeam = realTeam;
+  const mt = liveTrade.myTeam;
 
-  const activeTids   = TEAMS.filter(t => (s.teams[t.id] || {}).on && Object.keys((s.teams[t.id].sq)||{}).length > 0).map(t => t.id);
-  const proposals    = Object.values(s.tradeProposals || {});
-  const doneList     = Object.values(s.tradeDone      || {}).sort((a,b) => b.at - a.at);
-  const sold         = s.sold || {};
-  const noPlayers    = activeTids.every(tid => ltPlayersOf(s, tid).length === 0);
+  /* Active teams (participating and have at least some players OR are on) */
+  const activeTids = TEAMS.filter(t => (s.teams[t.id] || {}).on).map(t => t.id);
 
-  // ── squads column ────────────────────────────────────────────────────
-  const squadsHtml = activeTids.length
-    ? activeTids.map(tid => {
-        const t = TEAM_BY_ID[tid]; if (!t) return '';
-        const players = ltPlayersOf(s, tid);
-        const isMe    = tid === mt;
-        const isAi    = ltIsAi(s, tid);
-        return `<div class="trade-squad-card${isMe ? ' open controlled' : ''}" id="ltscard-${tid}">
-          <div class="trade-squad-header" data-act="ltToggleSquad" data-tid="${tid}">
-            ${badge(tid)}
-            <span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : isAi ? ' <em style="font-size:11px;font-weight:400">🤖 AI</em>' : ''}</span>
-            <span class="tsh-count">${players.length}p</span>
-            <span class="tsh-chevron">▶</span>
-          </div>
-          <div class="trade-squad-body">
-            ${players.length
-              ? players.map(x => `<div class="ts-player">
-                  <span class="ts-player-name">${esc(x.p.n)}</span>
-                  <span class="ts-player-role">${ROLE_NAME[x.p.role]}${x.p.os?' · OS':''}</span>
-                  <span class="ts-player-price">${x.price ? fmt(x.price) : '—'}</span>
-                </div>`).join('')
-              : '<div class="empty" style="padding:6px 0">No players bought yet</div>'}
-          </div>
-        </div>`;
-      }).join('')
-    : '<div class="empty">No players have been bought yet. Trades open once squads are filled.</div>';
+  /* All proposals + completed trades from live state */
+  const allProps  = Object.values(s.tradeProposals || {}).sort((a, b) => b.createdAt - a.createdAt);
+  const doneList  = Object.values(s.tradeDone || {}).sort((a, b) => b.at - a.at);
+  const myProps   = allProps.filter(p => mt && (p.fromTeam === mt || p.toTeam === mt));
+  const pending   = myProps.filter(p => p.status === 'pending');
 
-  // ── propose form ─────────────────────────────────────────────────────
-  let proposeHtml = '';
+  /* ── 1. TEAM SELECTOR (shown when no team is active) ───────────────── */
   if (!mt) {
-    // No team — show team picker
-    proposeHtml = `
-      <div class="card trade-propose-card">
-        <div class="h-label">📤 Propose a Trade</div>
-        <p class="hint" style="margin-bottom:8px">Pick a team to trade as:</p>
-        <div class="trade-team-pick">
-          ${activeTids.map(tid => {
-            const t = TEAM_BY_ID[tid]; if (!t) return '';
-            const ai = ltIsAi(s, tid);
-            return `<button class="tt-btn${ai ? ' ai-team' : ''}" data-act="ltControlTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
-          }).join('')}
-        </div>
-      </div>`;
-  } else {
-    const myPlayers   = ltPlayersOf(s, mt);
-    const otherTids   = activeTids.filter(t => t !== mt);
-    const theirPlayers = liveTrade.selectedTeam ? ltPlayersOf(s, liveTrade.selectedTeam) : [];
-    const aiTarget    = liveTrade.selectedTeam && ltIsAi(s, liveTrade.selectedTeam);
-    const canSend     = liveTrade.offerIds.length > 0 && liveTrade.selectedTeam && liveTrade.requestIds.length > 0;
-    const activeT     = TEAM_BY_ID[mt];
-
-    proposeHtml = `
-      <div class="card trade-propose-card">
-        <div class="h-label">📤 Propose a Trade &nbsp;<small style="font-weight:400;font-size:12px">${badge(mt)} ${esc(activeT.name)} <button class="btn ghost" style="font-size:11px;padding:1px 7px;border:1px solid var(--line2)" data-act="ltControlTeam" data-tid="">Change team</button></small></div>
-
-        <div class="trade-step">
-          <label class="lbl">1 · Players you offer</label>
-          <div class="trade-player-pick">
-            ${myPlayers.length
-              ? myPlayers.map(x => `<span class="tp-chip${liveTrade.offerIds.includes(x.p.id) ? ' selected' : ''}" data-act="ltToggleOffer" data-pid="${x.p.id}">${esc(x.p.n)} <span class="rm">×</span></span>`).join('')
-              : '<span style="font-size:12px;color:var(--dim)">No players in your squad yet</span>'}
-          </div>
-        </div>
-
-        <div class="trade-step">
-          <label class="lbl">2 · Team to trade with</label>
-          <div class="trade-team-pick">
-            ${otherTids.map(tid => {
+    setHTML($('#tab-trade'), `
+      <div class="lt-panel">
+        <div class="lt-section">
+          <div class="lt-section-title">🔄 Trade</div>
+          <p class="hint" style="margin-bottom:12px">Select the team you want to manage trades for:</p>
+          <div class="lt-team-grid">
+            ${activeTids.map(tid => {
               const t = TEAM_BY_ID[tid]; if (!t) return '';
               const ai = ltIsAi(s, tid);
-              return `<button class="tt-btn${liveTrade.selectedTeam === tid ? ' selected' : ''}${ai ? ' ai-team' : ''}" data-act="ltSelectTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
+              const players = ltPlayersOf(s, tid);
+              return `<button class="lt-team-btn" data-act="ltPickMyTeam" data-tid="${tid}">
+                ${badge(tid)}
+                <div class="lt-team-btn-info">
+                  <b>${esc(t.name)}</b>
+                  <small>${players.length} player${players.length !== 1 ? 's' : ''}${ai ? ' · 🤖 AI' : ''}</small>
+                </div>
+              </button>`;
             }).join('')}
           </div>
-          ${aiTarget ? `<div class="ai-trade-note">🤖 AI team — proposal will be evaluated and answered instantly.</div>` : ''}
         </div>
+      </div>`);
+    return;
+  }
 
-        <div class="trade-step">
-          <label class="lbl">3 · Players you want from them</label>
-          <div class="trade-player-pick">
-            ${liveTrade.selectedTeam
-              ? (theirPlayers.length
-                  ? theirPlayers.map(x => `<span class="tp-chip${liveTrade.requestIds.includes(x.p.id) ? ' selected' : ''}" data-act="ltToggleRequest" data-pid="${x.p.id}">${esc(x.p.n)} <span class="rm">×</span></span>`).join('')
-                  : '<span style="font-size:12px;color:var(--dim)">No players in that squad yet</span>')
-              : '<span style="font-size:12px;color:var(--dim)">Select a team first</span>'}
-          </div>
-        </div>
+  const mt_name   = (TEAM_BY_ID[mt] || {}).name || mt;
+  const myPlayers = ltPlayersOf(s, mt);
+  const otherTids = activeTids.filter(t => t !== mt);
 
-        <button class="btn big primary" data-act="ltSendTrade" ${canSend ? '' : 'disabled'}>Send Proposal</button>
-        <div class="hint" style="margin-top:6px;text-align:center">
-          ${canSend
-            ? `${liveTrade.offerIds.length} player${liveTrade.offerIds.length>1?'s':''} → ${liveTrade.requestIds.length} player${liveTrade.requestIds.length>1?'s':''}${aiTarget ? ' (AI responds instantly)' : ''}`
-            : 'Select players to offer, pick a team, then pick what you want.'}
+  /* ── 2. OFFER SECTION ──────────────────────────────────────────────── */
+  const offerSection = `
+    <div class="lt-section">
+      <div class="lt-section-title">Give — your players</div>
+      <div class="lt-player-list">
+        ${myPlayers.length ? myPlayers.map(x => {
+          const sel = liveTrade.offerIds.includes(x.p.id);
+          return `<label class="lt-player-row${sel ? ' sel' : ''}">
+            <input type="checkbox" data-act="ltToggleOffer" data-pid="${x.p.id}" ${sel ? 'checked' : ''} style="display:none">
+            <span class="lt-chk">${sel ? '✓' : ''}</span>
+            <span class="lt-pname">${esc(x.p.n)}</span>
+            <span class="lt-prole">${ROLE_NAME[x.p.role]}${x.p.os ? ' OS' : ''}</span>
+            <span class="lt-pprice">${x.price ? fmt(x.price) : '—'}</span>
+          </label>`;
+        }).join('') : '<div class="lt-empty">No players in your squad yet.</div>'}
+      </div>
+    </div>`;
+
+  /* ── 3. TARGET TEAM PICKER ─────────────────────────────────────────── */
+  const teamSection = `
+    <div class="lt-section">
+      <div class="lt-section-title">Trade with</div>
+      <div class="lt-team-row">
+        ${otherTids.map(tid => {
+          const t  = TEAM_BY_ID[tid]; if (!t) return '';
+          const ai = ltIsAi(s, tid);
+          const sel = liveTrade.targetTeam === tid;
+          return `<button class="lt-pick-btn${sel ? ' sel' : ''}${ai ? ' ai' : ''}" data-act="ltPickTarget" data-tid="${tid}">
+            ${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  /* ── 4. WANT SECTION ───────────────────────────────────────────────── */
+  let wantSection = '';
+  if (liveTrade.targetTeam) {
+    const theirPlayers = ltPlayersOf(s, liveTrade.targetTeam);
+    const tName  = (TEAM_BY_ID[liveTrade.targetTeam] || {}).name || liveTrade.targetTeam;
+    const isAi   = ltIsAi(s, liveTrade.targetTeam);
+    wantSection = `
+      <div class="lt-section">
+        <div class="lt-section-title">Get — from ${esc(tName)}${isAi ? ' 🤖' : ''}</div>
+        <div class="lt-player-list">
+          ${theirPlayers.length ? theirPlayers.map(x => {
+            const sel = liveTrade.wantIds.includes(x.p.id);
+            return `<label class="lt-player-row${sel ? ' sel' : ''}">
+              <input type="checkbox" data-act="ltToggleWant" data-pid="${x.p.id}" ${sel ? 'checked' : ''} style="display:none">
+              <span class="lt-chk">${sel ? '✓' : ''}</span>
+              <span class="lt-pname">${esc(x.p.n)}</span>
+              <span class="lt-prole">${ROLE_NAME[x.p.role]}${x.p.os ? ' OS' : ''}</span>
+              <span class="lt-pprice">${x.price ? fmt(x.price) : '—'}</span>
+            </label>`;
+          }).join('') : '<div class="lt-empty">No players in that squad yet.</div>'}
         </div>
+        ${isAi ? '<div class="lt-ai-note">🤖 AI team — will respond within seconds.</div>' : ''}
       </div>`;
   }
 
-  // ── release section ──────────────────────────────────────────────────
-  let releaseHtml = '';
-  if (mt) {
-    const myPlayers = ltPlayersOf(s, mt);
-    releaseHtml = `
-      <div class="card" style="margin-top:10px">
-        <div class="h-label">🗑 Release Players</div>
-        <p class="hint" style="margin-bottom:8px">Drop players — no return, no compensation.</p>
-        <div class="trade-player-pick">
-          ${myPlayers.length
-            ? myPlayers.map(x => `<span class="tp-chip${liveTrade.releaseIds.includes(x.p.id)?' selected':''}" data-act="ltToggleRelease" data-pid="${x.p.id}">${esc(x.p.n)} <span class="rm">×</span></span>`).join('')
-            : '<span style="font-size:12px;color:var(--dim)">No players to release</span>'}
+  /* ── 5. SEND BUTTON ────────────────────────────────────────────────── */
+  const canSend  = liveTrade.offerIds.length > 0 && liveTrade.targetTeam && liveTrade.wantIds.length > 0;
+  const summary  = canSend
+    ? `Send: ${liveTrade.offerIds.length} player${liveTrade.offerIds.length > 1 ? 's' : ''} ↔ ${liveTrade.wantIds.length} player${liveTrade.wantIds.length > 1 ? 's' : ''}`
+    : !liveTrade.offerIds.length ? 'Select players to offer'
+    : !liveTrade.targetTeam     ? 'Pick a team'
+    : 'Select players to request';
+  const sendBtn  = `
+    <div class="lt-section lt-send-row">
+      <button class="btn big primary" data-act="ltSend" ${canSend ? '' : 'disabled'}>${canSend ? '🔄 ' + summary : summary}</button>
+      <button class="btn sm ghost" data-act="ltClearForm" style="margin-top:4px">Clear</button>
+    </div>`;
+
+  /* ── 6. PROPOSALS (pending) ────────────────────────────────────────── */
+  let propsSection = '';
+  if (allProps.length) {
+    const propRows = allProps.map(p => {
+      const isSender   = p.fromTeam === mt;
+      const isReceiver = p.toTeam   === mt;
+      const offNames   = p.offered.map(id => PMAP[id]?.n || id).join(', ');
+      const reqNames   = p.requested.map(id => PMAP[id]?.n || id).join(', ');
+      const time       = new Date(p.createdAt).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+      const canAct     = p.status === 'pending' && isReceiver;
+      const canCancel  = p.status === 'pending' && isSender;
+      let statusClass  = p.status;
+      return `<div class="lt-prop${p.status === 'pending' ? ' pending' : ''}">
+        <div class="lt-prop-head">
+          ${badge(p.fromTeam)} <span class="lt-arrow">→</span> ${badge(p.toTeam)}
+          <span class="lt-status ${statusClass}">${p.status}</span>
+          <span class="lt-time">${esc(time)}</span>
         </div>
-        <button class="btn big danger" data-act="ltRelease" ${liveTrade.releaseIds.length ? '' : 'disabled'} style="margin-top:8px;width:100%">
-          Release Selected
-        </button>
+        <div class="lt-prop-body">
+          <span>Give: <b>${esc(offNames)}</b></span>
+          <span class="lt-arrow">↔</span>
+          <span>Get: <b>${esc(reqNames)}</b></span>
+        </div>
+        ${canAct ? `<div class="lt-prop-btns">
+          <button class="btn sm primary" data-act="ltAccept" data-pid="${p.id}">✓ Accept</button>
+          <button class="btn sm danger"  data-act="ltDecline" data-pid="${p.id}">✕ Decline</button>
+        </div>` : canCancel ? `<div class="lt-prop-btns">
+          <button class="btn sm danger" data-act="ltCancel" data-pid="${p.id}">Cancel</button>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+    propsSection = `
+      <div class="lt-section">
+        <div class="lt-section-title">Proposals${pending.length ? ` <span class="lt-badge">${pending.length}</span>` : ''}</div>
+        ${propRows}
       </div>`;
   }
 
-  // ── proposals list ───────────────────────────────────────────────────
-  const pendingProps = proposals.filter(p => p.status === 'pending');
-  const histProps    = proposals.filter(p => p.status !== 'pending').sort((a,b) => (b.resolvedAt||0)-(a.resolvedAt||0)).slice(0,10);
+  /* ── 7. TRADE LOG ──────────────────────────────────────────────────── */
+  let logSection = '';
+  if (doneList.length) {
+    logSection = `
+      <div class="lt-section">
+        <div class="lt-section-title">Trade Log</div>
+        ${doneList.slice(0, 8).map(t => {
+          const off = (t.offered || []).map(id => PMAP[id]?.n || id).join(', ');
+          const req = (t.requested || []).map(id => PMAP[id]?.n || id).join(', ');
+          const icon = t.type === 'release' ? '🗑' : '🔄';
+          const text = t.type === 'release'
+            ? `${badge(t.team)} released <b>${esc((t.players||[]).map(id=>PMAP[id]?.n||id).join(', '))}</b>`
+            : `${badge(t.fromTeam)} traded <b>${esc(off)}</b> → ${badge(t.toTeam)} for <b>${esc(req)}</b>`;
+          const time = new Date(t.at).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+          return `<div class="lt-log-row">${icon} <span>${text}</span> <span class="lt-time">${esc(time)}</span></div>`;
+        }).join('')}
+      </div>`;
+  }
 
-  const propCard = (prop) => {
-    const isSender   = prop.fromTeam === mt;
-    const isReceiver = prop.toTeam   === mt;
-    const canAct     = isReceiver && prop.status === 'pending';
-    const canCancel  = isSender   && prop.status === 'pending';
-    const offNames = prop.offered.map(id => PMAP[id]?.n || id).join(', ');
-    const reqNames = prop.requested.map(id => PMAP[id]?.n || id).join(', ');
-    const time = new Date(prop.createdAt).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
-    return `<div class="prop-card">
-      <div class="prop-header">
-        ${badge(prop.fromTeam)} <span style="font-size:12px">→</span> ${badge(prop.toTeam)}
-        <span class="prop-status ${prop.status}">${prop.status}</span>
-        <span style="margin-left:auto;font-size:11px;color:var(--dim)">${esc(time)}</span>
-      </div>
-      <div class="prop-players">
-        <div>Offering: <b>${esc(offNames)}</b></div>
-        <div>Wants: <b>${esc(reqNames)}</b></div>
-      </div>
-      ${canAct ? `<div class="prop-actions">
-        <button class="btn sm primary" data-act="ltAccept" data-pid="${prop.id}">✓ Accept</button>
-        <button class="btn sm danger"  data-act="ltDecline" data-pid="${prop.id}">✕ Decline</button>
-      </div>` : ''}
-      ${canCancel ? `<div class="prop-actions">
-        <button class="btn sm danger" data-act="ltCancel" data-pid="${prop.id}">Cancel</button>
-      </div>` : ''}
-    </div>`;
-  };
-
-  const proposalsHtml = `
-    <div class="card" style="margin-top:10px">
-      <div class="h-label">📋 Proposals${pendingProps.length ? ` <span class="tab-badge" style="font-size:11px">${pendingProps.length}</span>` : ''}</div>
-      ${pendingProps.length
-        ? pendingProps.map(propCard).join('')
-        : '<div class="prop-empty">No pending proposals.</div>'}
-      ${histProps.length ? `<details style="margin-top:8px"><summary style="font-size:12px;color:var(--dim);cursor:pointer">Past proposals (${histProps.length})</summary><div style="margin-top:6px">${histProps.map(propCard).join('')}</div></details>` : ''}
-    </div>`;
-
-  // ── trade log ────────────────────────────────────────────────────────
-  const logHtml = `
-    <div class="card" style="margin-top:10px">
-      <div class="h-label">📜 Trade Log</div>
-      ${doneList.length
-        ? doneList.map(t => {
-            const time = new Date(t.at).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
-            const off  = (t.offered   || []).map(id => PMAP[id]?.n || id).join(', ');
-            const req  = (t.requested || []).map(id => PMAP[id]?.n || id).join(', ');
-            const icon = t.type === 'release' ? '🗑' : '🔄';
-            const text = t.type === 'release'
-              ? `${badge(t.team)} released <b>${esc((t.players||[]).map(id=>PMAP[id]?.n||id).join(', '))}</b>`
-              : `${badge(t.fromTeam)} traded <b>${esc(off)}</b> → ${badge(t.toTeam)} for <b>${esc(req)}</b>`;
-            return `<div class="tlog-row"><span class="tlog-icon">${icon}</span><span class="tlog-text">${text}</span><span class="tlog-time">${esc(time)}</span></div>`;
-          }).join('')
-        : '<div class="tlog-empty">No trades completed yet.</div>'}
-    </div>`;
-
-  // ── Complete Auction button (host only) ──────────────────────────────
+  /* ── 8. COMPLETE AUCTION (host) ────────────────────────────────────── */
   const endBtn = isHost()
-    ? `<div class="card auction-trade-card" style="margin-top:10px">
-        <div class="h-label">Post-auction trade window</div>
-        <p>When you complete the auction a 30-minute trade window opens for all teams.</p>
-        <button class="btn primary" data-act="endauction"><span class="complete-auction-full">Complete Auction &amp; Open Trade</span><span class="complete-auction-short">Complete &amp; Trade</span></button>
+    ? `<div class="lt-section lt-end-row">
+        <button class="btn sm danger" data-act="endauction">Complete Auction &amp; Open Trade Window</button>
       </div>`
     : '';
 
-  // ── Assemble layout ──────────────────────────────────────────────────
+  /* ── ASSEMBLE ──────────────────────────────────────────────────────── */
   setHTML($('#tab-trade'), `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">
-      <div>
-        <div class="h-label" style="margin-bottom:8px">All Squads</div>
-        ${squadsHtml}
+    <div class="lt-panel">
+      <div class="lt-header">
+        <span>🔄 Trade</span>
+        <span class="lt-myteam">${badge(mt)} ${esc(mt_name)} <button class="btn ghost" style="font-size:11px;padding:0 6px" data-act="ltChangeTeam">change</button></span>
       </div>
-      <div>
-        ${proposeHtml}
-        ${releaseHtml}
-        ${proposalsHtml}
-        ${logHtml}
-        ${endBtn}
-      </div>
+      ${offerSection}
+      ${teamSection}
+      ${wantSection}
+      ${sendBtn}
+      ${propsSection}
+      ${logSection}
+      ${endBtn}
     </div>
   `);
 }
+
 function renderSold(s) {
   const l = Object.values(s.log || {}).sort((a, b) => b.t - a.t).slice(0, 40).map(e => {
     if (e.k === 'sold') { const [n, t, pr] = e.m.split('|'); return `<div class="sold-row">${badge(t)} <span><b>${esc(n)}</b></span><em>${fmt(+pr)}</em></div>`; }
@@ -1536,69 +1516,38 @@ const actions = {
   },
 
   // ── Live in-auction trade actions ──────────────────────────────────
-  ltControlTeam: d => {
-    liveTrade.myTeam = d.tid || null;
-    ltReset();
-    if (state) renderTradeTab(state);
-  },
-  ltToggleSquad: d => {
-    const card = document.getElementById('ltscard-' + d.tid);
-    if (card) card.classList.toggle('open');
-  },
+  ltPickMyTeam: d => { liveTrade.myTeam = d.tid; ltReset(true); if (state) renderTradeTab(state); },
+  ltChangeTeam: () => { ltReset(); if (state) renderTradeTab(state); },
+  ltPickTarget: d => { liveTrade.targetTeam = d.tid; liveTrade.wantIds = []; if (state) renderTradeTab(state); },
   ltToggleOffer: d => {
     const pid = +d.pid;
-    liveTrade.offerIds = liveTrade.offerIds.includes(pid)
-      ? liveTrade.offerIds.filter(x => x !== pid)
-      : [...liveTrade.offerIds, pid];
+    liveTrade.offerIds = liveTrade.offerIds.includes(pid) ? liveTrade.offerIds.filter(x => x !== pid) : [...liveTrade.offerIds, pid];
     if (state) renderTradeTab(state);
   },
-  ltSelectTeam: d => {
-    liveTrade.selectedTeam = d.tid;
-    liveTrade.requestIds   = [];
-    if (state) renderTradeTab(state);
-  },
-  ltToggleRequest: d => {
+  ltToggleWant: d => {
     const pid = +d.pid;
-    liveTrade.requestIds = liveTrade.requestIds.includes(pid)
-      ? liveTrade.requestIds.filter(x => x !== pid)
-      : [...liveTrade.requestIds, pid];
+    liveTrade.wantIds = liveTrade.wantIds.includes(pid) ? liveTrade.wantIds.filter(x => x !== pid) : [...liveTrade.wantIds, pid];
     if (state) renderTradeTab(state);
   },
-  ltToggleRelease: d => {
-    const pid = +d.pid;
-    liveTrade.releaseIds = liveTrade.releaseIds.includes(pid)
-      ? liveTrade.releaseIds.filter(x => x !== pid)
-      : [...liveTrade.releaseIds, pid];
-    if (state) renderTradeTab(state);
-  },
-  ltSendTrade: () => {
+  ltClearForm: () => { ltReset(true); if (state) renderTradeTab(state); },
+  ltSend: () => {
     const s = state; if (!s) return;
-    const { myTeam, selectedTeam, offerIds, requestIds } = liveTrade;
-    if (!offerIds.length || !selectedTeam || !requestIds.length)
-      return toast('Select players and a team first', 'warn');
-
-    // Collect the prices so AI responder (and log) can see them
-    const offeredPrices   = {};
-    const requestedPrices = {};
-    offerIds.forEach(pid   => { offeredPrices[pid]   = (s.teams[myTeam]?.sq||{})[pid]   || 0; });
-    requestIds.forEach(pid => { requestedPrices[pid] = (s.teams[selectedTeam]?.sq||{})[pid] || 0; });
-
+    const { myTeam: mt, targetTeam, offerIds, wantIds } = liveTrade;
+    if (!offerIds.length || !targetTeam || !wantIds.length) return toast('Pick players to offer AND request first', 'warn');
+    // Build price maps so the trade log and AI have the original prices
+    const prices    = {};
+    const reqPrices = {};
+    offerIds.forEach(pid => { prices[pid]    = (s.teams[mt]?.sq         || {})[pid] || 0; });
+    wantIds.forEach(pid  => { reqPrices[pid] = (s.teams[targetTeam]?.sq || {})[pid] || 0; });
     const propId = now() + '_' + Math.random().toString(36).slice(2, 6);
-    const prop = {
-      id: propId, fromTeam: myTeam, toTeam: selectedTeam,
-      offered: [...offerIds], requested: [...requestIds],
-      offeredPrices, requestedPrices,
-      status: 'pending', createdAt: now(),
-    };
-
+    const prop = { id: propId, fromTeam: mt, toTeam: targetTeam, offered: [...offerIds], requested: [...wantIds], prices, reqPrices, status: 'pending', createdAt: now() };
     store.update({ [`tradeProposals/${propId}`]: prop });
-    ltReset();
-
-    if (ltIsAi(s, selectedTeam)) {
-      toast('📨 Proposal sent to AI team — waiting for response…', '');
+    ltReset(true);
+    if (ltIsAi(s, targetTeam)) {
+      toast('📨 Sent to AI — responding shortly…', '');
       ltAiRespond(s, prop);
     } else {
-      toast('Proposal sent!', 'good');
+      toast('Trade proposal sent! ✓', 'good');
     }
     renderTradeTab(s);
   },
@@ -1606,50 +1555,17 @@ const actions = {
     const s = state; if (!s) return;
     const prop = (s.tradeProposals || {})[d.pid];
     if (!prop || prop.status !== 'pending') return toast('Proposal no longer active', 'warn');
-    // Swap squads in live state
     const upd = {};
-    prop.offered.forEach(pid => {
-      upd[`teams/${prop.fromTeam}/sq/${pid}`] = null;
-      upd[`teams/${prop.toTeam}/sq/${pid}`]   = prop.offeredPrices?.[pid] || 0;
-    });
-    prop.requested.forEach(pid => {
-      upd[`teams/${prop.toTeam}/sq/${pid}`]   = null;
-      upd[`teams/${prop.fromTeam}/sq/${pid}`] = prop.requestedPrices?.[pid] || 0;
-    });
+    prop.offered.forEach(pid => { upd[`teams/${prop.fromTeam}/sq/${pid}`] = null; upd[`teams/${prop.toTeam}/sq/${pid}`] = (prop.prices    || {})[pid] || 0; });
+    prop.requested.forEach(pid => { upd[`teams/${prop.toTeam}/sq/${pid}`] = null; upd[`teams/${prop.fromTeam}/sq/${pid}`] = (prop.reqPrices || {})[pid] || 0; });
     upd[`tradeProposals/${d.pid}/status`]     = 'accepted';
     upd[`tradeProposals/${d.pid}/resolvedAt`] = now();
-    upd[`tradeDone/${d.pid}`] = { ...prop, status:'accepted', at: now() };
+    upd[`tradeDone/${d.pid}`] = { ...prop, status: 'accepted', at: now() };
     store.update(upd);
     toast('Trade accepted! ✓', 'good');
   },
-  ltDecline: d => {
-    store.update({
-      [`tradeProposals/${d.pid}/status`]:     'declined',
-      [`tradeProposals/${d.pid}/resolvedAt`]: now(),
-    });
-    toast('Proposal declined.', '');
-  },
-  ltCancel: d => {
-    store.update({
-      [`tradeProposals/${d.pid}/status`]:     'declined',
-      [`tradeProposals/${d.pid}/resolvedAt`]: now(),
-    });
-    toast('Proposal cancelled.', '');
-  },
-  ltRelease: () => {
-    const s = state; if (!s) return;
-    const { myTeam, releaseIds } = liveTrade;
-    if (!releaseIds.length) return toast('Select players to release first', 'warn');
-    const names = releaseIds.map(id => PMAP[id]?.n || id).join(', ');
-    if (!confirm(`Release ${names}? This cannot be undone.`)) return;
-    const upd = {};
-    releaseIds.forEach(pid => { upd[`teams/${myTeam}/sq/${pid}`] = null; });
-    const relId = now() + '_rel';
-    upd[`tradeDone/${relId}`] = { id: relId, type:'release', team: myTeam, players:[...releaseIds], at: now() };
-    store.update(upd);
-    liveTrade.releaseIds = [];
-    toast('Players released.', 'good');
-  },
+  ltDecline: d => { store.update({ [`tradeProposals/${d.pid}/status`]: 'declined', [`tradeProposals/${d.pid}/resolvedAt`]: now() }); toast('Declined.', ''); },
+  ltCancel:  d => { store.update({ [`tradeProposals/${d.pid}/status`]: 'declined', [`tradeProposals/${d.pid}/resolvedAt`]: now() }); toast('Proposal cancelled.', ''); },
 };
 function toggleWatch(id) { ui.watch.has(id) ? ui.watch.delete(id) : ui.watch.add(id); LS.set('watch', [...ui.watch]); if (state) onState(state); }
 

@@ -383,6 +383,64 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 22px;margin-top:10px}
 
 /* ============================================================
+   LIVE IN-AUCTION TRADE PANEL (simple, single-column)
+   ============================================================ */
+.lt-panel{display:flex;flex-direction:column;gap:0}
+.lt-header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:12px;font-family:var(--disp);font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.lt-myteam{font-family:var(--body);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0}
+.lt-section{margin-bottom:14px}
+.lt-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink2);margin-bottom:7px}
+.lt-player-list{display:flex;flex-direction:column;gap:1px;border:1.5px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.lt-player-row{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;transition:background .08s;background:var(--paper);user-select:none}
+.lt-player-row:hover{background:var(--paper2)}
+.lt-player-row.sel{background:#e8f0fe}
+.lt-chk{width:18px;height:18px;border:2px solid var(--line2);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--blue)}
+.lt-player-row.sel .lt-chk{background:var(--blue);border-color:var(--blue);color:#fff}
+.lt-pname{flex:1;font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt-prole{font-size:11px;color:var(--dim);flex-shrink:0}
+.lt-pprice{font-size:12px;font-weight:700;color:var(--gold);flex-shrink:0;min-width:40px;text-align:right}
+.lt-empty{font-size:12px;color:var(--dim);padding:10px;text-align:center}
+
+.lt-team-grid{display:flex;flex-direction:column;gap:4px}
+.lt-team-btn{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);cursor:pointer;transition:border-color .1s,background .1s;text-align:left;width:100%}
+.lt-team-btn:hover{border-color:var(--ink);background:var(--paper2)}
+.lt-team-btn-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lt-team-btn-info b{font-size:13px;font-weight:700}
+.lt-team-btn-info small{font-size:11px;color:var(--dim)}
+
+.lt-team-row{display:flex;flex-wrap:wrap;gap:6px}
+.lt-pick-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:2px solid var(--line);border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.1s;background:var(--paper)}
+.lt-pick-btn:hover{border-color:var(--ink);background:var(--paper2)}
+.lt-pick-btn.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.lt-pick-btn.ai{border-color:var(--gold);color:var(--gold)}
+.lt-pick-btn.ai.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+
+.lt-ai-note{font-size:11px;color:#7a5800;background:#fff8e6;border:1px solid #f0c040;border-radius:3px;padding:5px 8px;margin-top:6px}
+.lt-send-row{display:flex;flex-direction:column;gap:4px}
+.lt-end-row{padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+
+.lt-prop{background:var(--paper);border:1.5px solid var(--line);border-radius:3px;padding:9px 11px;margin-bottom:6px}
+.lt-prop:last-child{margin-bottom:0}
+.lt-prop.pending{border-left:4px solid var(--gold);background:#fffdf0}
+.lt-prop-head{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.lt-prop-body{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap;margin-bottom:5px}
+.lt-prop-body b{color:var(--ink)}
+.lt-prop-btns{display:flex;gap:6px}
+.lt-status{font-size:10px;font-weight:700;padding:1px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.4px}
+.lt-status.pending{background:#fff3cd;color:#856404;border:1px solid #ffc107}
+.lt-status.accepted{background:#d4edda;color:var(--green);border:1px solid var(--green)}
+.lt-status.declined{background:#f8d7da;color:var(--red);border:1px solid var(--red)}
+.lt-arrow{color:var(--dim);font-size:11px;flex-shrink:0}
+.lt-time{font-size:10px;color:var(--dim);margin-left:auto;flex-shrink:0}
+.lt-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:700;font-family:var(--body);margin-left:4px}
+
+.lt-log-row{display:flex;align-items:flex-start;gap:6px;font-size:12px;padding:4px 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
+.lt-log-row:last-child{border-bottom:0}
+.lt-log-row span:first-child{flex-shrink:0}
+.lt-log-row span:nth-child(2){flex:1;min-width:0}
+.lt-log-row b{color:var(--ink)}
+
+/* ============================================================
    DASHBOARD SCREEN
    ============================================================ */
 .dash-wrap{max-width:900px;margin:0 auto;padding:24px 18px 48px}

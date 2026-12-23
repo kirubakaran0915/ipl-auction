@@ -98,6 +98,26 @@ const sfx = {
   star: () => { tone(988, .1); tone(1319, .1, 'sine', .07, .1); tone(1568, .16, 'sine', .07, .2); },
 };
 
+/* ---- voice announcer (Web Speech API) ---- */
+function speak(text) {
+  if (muted) return;
+  if (!window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel(); // stop any ongoing speech first
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate  = 0.92;
+    u.pitch = 1.15;
+    // Pick the best female voice available
+    const voices = speechSynthesis.getVoices();
+    const female = voices.find(v =>
+      /female|woman|girl|zira|samantha|victoria|karen|moira|fiona|tessa|veena|kyoko|nora|sara|anna|amelie/i.test(v.name)
+    ) || voices.find(v => v.lang.startsWith('en') && /f/i.test(v.name)) || voices[0];
+    if (female) u.voice = female;
+    u.lang = 'en-IN';
+    speechSynthesis.speak(u);
+  } catch {}
+}
+
 /* ---- confetti ---- */
 const fx = $('#fx'), fctx = fx.getContext('2d'); let parts = [], fxOn = false;
 function resizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
@@ -489,6 +509,10 @@ function renderAuction(s) {
     fillPlayer(p);
     const stamp = $('#stamp'); stamp.className = 'stamp-overlay'; stamp.innerHTML = '';
     sfx.next();
+    // Voice announcement
+    const roleWord = { B: 'Batter', W: 'Wicketkeeper', A: 'All-rounder', P: 'Fast Bowler', S: 'Spinner' }[p.role] || '';
+    const nat = p.os ? p.nat : 'India';
+    speak(`Next player — ${p.n}. ${roleWord} from ${nat}. Anyone interested to bid?`);
     if (ui.watch.has(p.id)) { toast(`<b>${esc(p.n)}</b> from your watchlist is up`, 'good'); sfx.star(); }
   }
   renderBidPanel(s, c, p, mt);
@@ -504,6 +528,7 @@ function renderAuction(s) {
       stamp.className = 'stamp-overlay sold show';
       stamp.innerHTML = `SOLD!<small>${esc(TEAM_BY_ID[c.bidder].name)} · ${fmt(c.bid)}</small>`;
       sfx.sold();
+      if (window.speechSynthesis) speechSynthesis.cancel();
       addActivityLine(s, { type: 'sold', team: c.bidder, amt: c.bid, name: p.n });
       const tm = TEAM_BY_ID[c.bidder];
       if (c.bidder === mt) { confetti([tm.c1, tm.c2, '#fff', '#ffd166']); toast(`You bought <b>${esc(p.n)}</b> for ${fmt(c.bid)}`, 'good'); }
@@ -511,6 +536,7 @@ function renderAuction(s) {
       stamp.className = 'stamp-overlay unsold show';
       stamp.innerHTML = `UNSOLD<small>${esc(c.note || 'No takers')}</small>`;
       sfx.unsold();
+      if (window.speechSynthesis) speechSynthesis.cancel();
       addActivityLine(s, { type: 'unsold', name: p.n });
     } else { stamp.className = 'stamp-overlay'; stamp.innerHTML = ''; }
   }
@@ -1404,7 +1430,7 @@ const actions = {
     if (d.tab === 'settings') { const el = $('#chatAuction'); if (el) el.scrollTop = el.scrollHeight; }
   },
   teaminfo: d => teamModal(d.t),
-  mute: () => { muted = !muted; LS.set('mute', muted); $('#btnMute').textContent = muted ? 'Sound off' : 'Sound on'; },
+  mute: () => { muted = !muted; LS.set('mute', muted); $('#btnMute').textContent = muted ? 'Sound off' : 'Sound on'; if (muted && window.speechSynthesis) speechSynthesis.cancel(); },
   react: d => { store.update({ ['react/' + me.uid]: { e: d.e, t: now(), n: me.name } }); },
   pause: () => store.tx('cur', c => { if (!c || c.state !== 'bidding') return; c.rem = Math.max(0, c.endsAt - now()); c.state = 'paused'; return c; }),
   resume: () => store.tx('cur', c => { if (!c || c.state !== 'paused') return; c.state = 'bidding'; c.endsAt = now() + (c.rem || 5000); c.openAt = Math.min(c.openAt, now()); return c; }),

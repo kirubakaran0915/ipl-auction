@@ -840,7 +840,7 @@ function renderTradeSquads(entry, myTid, open) {
     const players = squadPlayersOf(entry, tid);
     const isMe = tid === myTid;
     const isAi = isAiTeam(entry, tid) && !isMe;
-    return `<div class="trade-squad-card${isMe ? ' open' : ''}" id="tscard-${tid}">
+    return `<div class="trade-squad-card${isMe ? ' open controlled' : ''}" id="tscard-${tid}">
       <div class="trade-squad-header" data-act="toggleSquad" data-tid="${tid}">
         ${badge(tid)}<span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : isAi ? ' <em style="font-size:11px;font-weight:400">🤖 AI</em>' : ''}</span>
         <span class="tsh-count">${players.length}p</span>
@@ -860,14 +860,45 @@ function renderTradeSquads(entry, myTid, open) {
 
 function renderProposeForm(entry, myTid, open) {
   const card = $('#tradeProposeCard'); if (!card) return;
-  if (!myTid || !open) {
+  const banner  = $('#tradeControlBanner');
+  const inner   = $('#tradeProposeInner');
+
+  // If trade window is closed → grey everything out
+  if (!open) {
     card.style.opacity = '0.45';
     card.style.pointerEvents = 'none';
-    $('#tradeProposeHint').textContent = !myTid ? 'You were spectating — no team to trade from.' : 'Trade window is closed.';
+    if (banner)  banner.style.display  = 'none';
+    if (inner)   inner.style.display   = '';
+    $('#tradeProposeHint').textContent = 'Trade window is closed.';
     return;
   }
+
   card.style.opacity = '';
   card.style.pointerEvents = '';
+
+  // No team assigned (spectator or no-team-selected) → show team-control picker
+  if (!myTid) {
+    if (banner) banner.style.display = '';
+    if (inner)  inner.style.display  = 'none';
+    const allTids = Object.keys(entry.squads);
+    setHTML($('#tradeControlPick'), allTids.map(tid => {
+      const t = TEAM_BY_ID[tid]; if (!t) return '';
+      const ai = isAiTeam(entry, tid);
+      return `<button class="tt-btn${ai ? ' ai-team' : ''}" data-act="controlTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
+    }).join(''));
+    return;
+  }
+
+  // Normal flow — team is set
+  if (banner) banner.style.display = 'none';
+  if (inner)  inner.style.display  = '';
+
+  // Active-team indicator with change button
+  const activeT = TEAM_BY_ID[myTid];
+  if (activeT) {
+    const hLabel = card.querySelector('.h-label');
+    if (hLabel) hLabel.innerHTML = `📤 Propose a Trade &nbsp;<small style="font-weight:400;font-size:12px">${badge(myTid)} ${esc(activeT.name)} <button class="btn ghost" style="font-size:11px;padding:1px 7px;border:1px solid var(--line2)" data-act="controlTeam" data-tid="">Change team</button></small>`;
+  }
 
   // Offer picker chips (my players)
   const myPlayers = squadPlayersOf(entry, myTid);
@@ -975,12 +1006,22 @@ function aiRespondToProposal(histId, propId) {
 
 function renderReleasePicker(entry, myTid, open) {
   const wrap = $('#tradeReleasePick'); if (!wrap) return;
-  if (!myTid || !open) { setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Not available</span>'); $('#btnRelease').disabled = true; return; }
+  const btn  = $('#btnRelease');
+  if (!open) {
+    setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Trade window is closed.</span>');
+    if (btn) btn.disabled = true;
+    return;
+  }
+  if (!myTid) {
+    setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Select a team above first.</span>');
+    if (btn) btn.disabled = true;
+    return;
+  }
   const myPlayers = squadPlayersOf(entry, myTid);
   setHTML(wrap, myPlayers.length
     ? myPlayers.map(x => `<span class="tp-chip${tradeState.releaseIds.includes(x.p.id) ? ' selected' : ''}" data-act="toggleRelease" data-pid="${x.p.id}">${esc(x.p.n)} <span class="rm">×</span></span>`).join('')
     : '<span style="font-size:12px;color:var(--dim)">No players</span>');
-  const btn = $('#btnRelease'); if (btn) btn.disabled = tradeState.releaseIds.length === 0;
+  if (btn) btn.disabled = tradeState.releaseIds.length === 0;
 }
 
 function renderProposalsList(entry, myTid, open) {
@@ -993,9 +1034,10 @@ function renderProposalsList(entry, myTid, open) {
     const fromT = TEAM_BY_ID[prop.fromTeam], toT = TEAM_BY_ID[prop.toTeam];
     const offNames = prop.offered.map(id => PMAP[id]?.n || id).join(', ');
     const reqNames = prop.requested.map(id => PMAP[id]?.n || id).join(', ');
-    const isMeSender = prop.fromTeam === myTid, isMeReceiver = prop.toTeam === myTid;
-    const canAct = prop.status === 'pending' && isMeReceiver && open;
-    const canCancel = prop.status === 'pending' && isMeSender && open;
+    const isMeSender   = prop.fromTeam === myTid;
+    const isMeReceiver = prop.toTeam   === myTid;
+    const canAct    = prop.status === 'pending' && isMeReceiver && open;
+    const canCancel = prop.status === 'pending' && isMeSender   && open;
     const time = new Date(prop.createdAt).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
     return `<div class="prop-card">
       <div class="prop-header">
@@ -1138,6 +1180,16 @@ const actions = {
   selectTradeTeam: d => {
     tradeState.selectedTeam = d.tid; tradeState.requestIds = [];
     renderProposeForm(historyGet(tradeState.histId), tradeState.myTeam, isTradeOpen(historyGet(tradeState.histId)));
+  },
+  controlTeam: d => {
+    // Let spectator (or anyone) take control of a team for trading
+    // d.tid === '' means "change team" (go back to picker)
+    tradeState.myTeam = d.tid || null;
+    tradeState.offerIds = [];
+    tradeState.requestIds = [];
+    tradeState.releaseIds = [];
+    tradeState.selectedTeam = null;
+    renderTradeScreen();
   },
   toggleRequest: d => {
     const pid = +d.pid;

@@ -553,19 +553,43 @@ function renderYears() {
   setHTML($('#yearsBody'), (mini ? MINI_YEARS : MEGA_YEARS).map(y =>
     `<button class="ycard" data-act="pickyear" data-year="${y}">${y}<small>${mini ? 'Mini auction' : 'Mega auction'}</small></button>`).join(''));
 }
-function retentionsHtml(res) {
-  return TEAMS.filter(t => res.lists[t.id]).map(t => {
+function retentionsHtml(res, filterTid) {
+  const teams = TEAMS.filter(t => res.lists[t.id] && (!filterTid || t.id === filterTid));
+  if (!teams.length) return '<div class="empty" style="padding:24px 0;text-align:center">No retained players for this team.</div>';
+  return teams.map(t => {
     const list = res.lists[t.id] || [];
     const spent = list.reduce((a, x) => a + x.price, 0);
-    const rows = list.map(x => { const p = PMAP[x.id]; return p ? `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}</span><b>${fmt(x.price)}</b></div>` : ''; }).join('');
-    return `<div class="retcard" style="--c1:${t.c1};--c2:${t.c2}"><div class="rthead">${badge(t.id)}<div><b>${t.name}</b><small>${list.length} retained · ${fmt(spent)}</small></div></div>${rows || '<div class="empty">No retentions</div>'}</div>`;
+    const rows = list.map(x => {
+      const p = PMAP[x.id];
+      return p ? `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}</span><b>${fmt(x.price)}</b></div>` : '';
+    }).join('');
+    return `<div class="retcard" style="--c1:${t.c1};--c2:${t.c2}">
+      <div class="rthead">${badge(t.id)}<div><b>${t.name}</b><small>${list.length} retained · ${fmt(spent)}</small></div></div>
+      ${rows || '<div class="empty">No retentions</div>'}
+    </div>`;
   }).join('');
 }
+function renderRetFilterRow(res, filterTid) {
+  const activeTids = TEAMS.filter(t => res.lists[t.id] && (res.lists[t.id] || []).length > 0);
+  const pills = [`<button class="ret-filter-pill${!filterTid ? ' active' : ''}" data-act="filterRetTeam" data-tid="">All teams</button>`]
+    .concat(activeTids.map(t =>
+      `<button class="ret-filter-pill${filterTid === t.id ? ' active' : ''}" data-act="filterRetTeam" data-tid="${t.id}" style="--c1:${t.c1};--c2:${t.c2}">${badge(t.id)} <span>${esc(t.name)}</span></button>`
+    )).join('');
+  setHTML($('#retFilterRow'), pills);
+}
+function applyRetFilter(res, filterTid) {
+  const grid = $('#retentionBody');
+  if (!grid) return;
+  grid.classList.toggle('single', !!filterTid);
+  setHTML(grid, retentionsHtml(res, filterTid));
+}
 function renderRetentionScreen() {
+  if (ui.retFilter === undefined) ui.retFilter = '';
   const res = resolveRetentions(ui.mode, ui.year);
   $('#retTitle').textContent = `${modeLabel(ui.mode)} Auction ${ui.year}`;
   $('#retSummary').innerHTML = `<b>${res.excl.size}</b> players retained across the franchises · <b>${res.pool.length}</b> players go under the hammer` + (res.missing.length ? ` · not in this game's pool: ${res.missing.map(esc).join(', ')}` : '');
-  setHTML($('#retentionBody'), retentionsHtml(res));
+  renderRetFilterRow(res, ui.retFilter);
+  applyRetFilter(res, ui.retFilter);
   const pool = res.pool.map(id => PMAP[id]).sort((x, y) => y.r - x.r);
   $('#poolTitle').textContent = `Players in the auction (${pool.length})`;
   setHTML($('#poolBody'), pool.map(p => `<div class="rp"><span><i class="ra">${ROLE_ICON[p.role]}</i> ${esc(p.n)}${p.os ? ' <small>' + p.nat + '</small>' : ''}</span><b>${p.r} · ${fmt(p.base)}</b></div>`).join(''));
@@ -1132,9 +1156,10 @@ function renderTradeSquads(entry, myTid, open) {
     const t = TEAM_BY_ID[tid]; if (!t) return '';
     const players = squadPlayersOf(entry, tid);
     const isMe = tid === myTid;
-    return `<div class="trade-squad-card${isMe ? ' open' : ''}" id="tscard-${tid}">
+    const isAi = isAiTeam(entry, tid) && !isMe;
+    return `<div class="trade-squad-card${isMe ? ' open controlled' : ''}" id="tscard-${tid}">
       <div class="trade-squad-header" data-act="toggleSquad" data-tid="${tid}">
-        ${badge(tid)}<span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : ''}</span>
+        ${badge(tid)}<span class="tsh-name">${esc(t.name)}${isMe ? ' <em style="font-size:11px;font-weight:400">(you)</em>' : isAi ? ' <em style="font-size:11px;font-weight:400">🤖 AI</em>' : ''}</span>
         <span class="tsh-count">${players.length}p</span>
         <span class="tsh-chevron">▶</span>
       </div>
@@ -1152,14 +1177,45 @@ function renderTradeSquads(entry, myTid, open) {
 
 function renderProposeForm(entry, myTid, open) {
   const card = $('#tradeProposeCard'); if (!card) return;
-  if (!myTid || !open) {
+  const banner  = $('#tradeControlBanner');
+  const inner   = $('#tradeProposeInner');
+
+  // If trade window is closed → grey everything out
+  if (!open) {
     card.style.opacity = '0.45';
     card.style.pointerEvents = 'none';
-    $('#tradeProposeHint').textContent = !myTid ? 'You were spectating — no team to trade from.' : 'Trade window is closed.';
+    if (banner)  banner.style.display  = 'none';
+    if (inner)   inner.style.display   = '';
+    $('#tradeProposeHint').textContent = 'Trade window is closed.';
     return;
   }
+
   card.style.opacity = '';
   card.style.pointerEvents = '';
+
+  // No team assigned (spectator or no-team-selected) → show team-control picker
+  if (!myTid) {
+    if (banner) banner.style.display = '';
+    if (inner)  inner.style.display  = 'none';
+    const allTids = Object.keys(entry.squads);
+    setHTML($('#tradeControlPick'), allTids.map(tid => {
+      const t = TEAM_BY_ID[tid]; if (!t) return '';
+      const ai = isAiTeam(entry, tid);
+      return `<button class="tt-btn${ai ? ' ai-team' : ''}" data-act="controlTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
+    }).join(''));
+    return;
+  }
+
+  // Normal flow — team is set
+  if (banner) banner.style.display = 'none';
+  if (inner)  inner.style.display  = '';
+
+  // Active-team indicator with change button
+  const activeT = TEAM_BY_ID[myTid];
+  if (activeT) {
+    const hLabel = card.querySelector('.h-label');
+    if (hLabel) hLabel.innerHTML = `📤 Propose a Trade &nbsp;<small style="font-weight:400;font-size:12px">${badge(myTid)} ${esc(activeT.name)} <button class="btn ghost" style="font-size:11px;padding:1px 7px;border:1px solid var(--line2)" data-act="controlTeam" data-tid="">Change team</button></small>`;
+  }
 
   // Offer picker chips (my players)
   const myPlayers = squadPlayersOf(entry, myTid);
@@ -1171,8 +1227,21 @@ function renderProposeForm(entry, myTid, open) {
   const otherTeams = Object.keys(entry.squads).filter(t => t !== myTid);
   setHTML($('#tradeTeamPick'), otherTeams.map(tid => {
     const t = TEAM_BY_ID[tid]; if (!t) return '';
-    return `<button class="tt-btn${tradeState.selectedTeam === tid ? ' selected' : ''}" data-act="selectTradeTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}</button>`;
+    const ai = isAiTeam(entry, tid);
+    return `<button class="tt-btn${tradeState.selectedTeam === tid ? ' selected' : ''}${ai ? ' ai-team' : ''}" data-act="selectTradeTeam" data-tid="${tid}">${badge(tid)} ${esc(t.name)}${ai ? ' 🤖' : ''}</button>`;
   }).join(''));
+
+  // AI note when an AI team is selected
+  const aiSelected = tradeState.selectedTeam && isAiTeam(entry, tradeState.selectedTeam);
+  const aiNoteEl = $('#tradeAiNote');
+  if (aiNoteEl) {
+    if (aiSelected) {
+      aiNoteEl.style.display = '';
+      aiNoteEl.textContent = '🤖 This is an AI team — your proposal will be auto-evaluated and responded to instantly based on player ratings and team needs.';
+    } else {
+      aiNoteEl.style.display = 'none';
+    }
+  }
 
   // Request picker (selected team's players)
   if (tradeState.selectedTeam) {
@@ -1186,18 +1255,31 @@ function renderProposeForm(entry, myTid, open) {
 
   // Hint
   const canSend = tradeState.offerIds.length > 0 && tradeState.selectedTeam && tradeState.requestIds.length > 0;
-  $('#tradeProposeHint').textContent = canSend ? `Ready to propose: ${tradeState.offerIds.length} player${tradeState.offerIds.length > 1 ? 's' : ''} → ${tradeState.requestIds.length} player${tradeState.requestIds.length > 1 ? 's' : ''}` : 'Select players to offer, pick a team, then pick what you want.';
+  const aiTarget = tradeState.selectedTeam && isAiTeam(entry, tradeState.selectedTeam);
+  $('#tradeProposeHint').textContent = canSend
+    ? `Ready to propose: ${tradeState.offerIds.length} player${tradeState.offerIds.length > 1 ? 's' : ''} → ${tradeState.requestIds.length} player${tradeState.requestIds.length > 1 ? 's' : ''}${aiTarget ? ' (AI will respond instantly)' : ''}`
+    : 'Select players to offer, pick a team, then pick what you want.';
   const btn = $('#btnSendTrade'); if (btn) btn.disabled = !canSend;
 }
 
 function renderReleasePicker(entry, myTid, open) {
   const wrap = $('#tradeReleasePick'); if (!wrap) return;
-  if (!myTid || !open) { setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Not available</span>'); $('#btnRelease').disabled = true; return; }
+  const btn  = $('#btnRelease');
+  if (!open) {
+    setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Trade window is closed.</span>');
+    if (btn) btn.disabled = true;
+    return;
+  }
+  if (!myTid) {
+    setHTML(wrap, '<span style="font-size:12px;color:var(--dim)">Select a team above first.</span>');
+    if (btn) btn.disabled = true;
+    return;
+  }
   const myPlayers = squadPlayersOf(entry, myTid);
   setHTML(wrap, myPlayers.length
     ? myPlayers.map(x => `<span class="tp-chip${tradeState.releaseIds.includes(x.p.id) ? ' selected' : ''}" data-act="toggleRelease" data-pid="${x.p.id}">${esc(x.p.n)} <span class="rm">×</span></span>`).join('')
     : '<span style="font-size:12px;color:var(--dim)">No players</span>');
-  const btn = $('#btnRelease'); if (btn) btn.disabled = tradeState.releaseIds.length === 0;
+  if (btn) btn.disabled = tradeState.releaseIds.length === 0;
 }
 
 function renderProposalsList(entry, myTid, open) {
@@ -1210,9 +1292,10 @@ function renderProposalsList(entry, myTid, open) {
     const fromT = TEAM_BY_ID[prop.fromTeam], toT = TEAM_BY_ID[prop.toTeam];
     const offNames = prop.offered.map(id => PMAP[id]?.n || id).join(', ');
     const reqNames = prop.requested.map(id => PMAP[id]?.n || id).join(', ');
-    const isMeSender = prop.fromTeam === myTid, isMeReceiver = prop.toTeam === myTid;
-    const canAct = prop.status === 'pending' && isMeReceiver && open;
-    const canCancel = prop.status === 'pending' && isMeSender && open;
+    const isMeSender   = prop.fromTeam === myTid;
+    const isMeReceiver = prop.toTeam   === myTid;
+    const canAct    = prop.status === 'pending' && isMeReceiver && open;
+    const canCancel = prop.status === 'pending' && isMeSender   && open;
     const time = new Date(prop.createdAt).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
     return `<div class="prop-card">
       <div class="prop-header">
@@ -1275,8 +1358,14 @@ function rulesModal() {
 const actions = {
   solo: () => openModeFlow('solo'), create: () => openModeFlow('create'),
   pickmode: d => { ui.mode = d.mode; renderYears(); show('years'); },
-  pickyear: d => { ui.year = +d.year; renderRetentionScreen(); show('retention'); },
+  pickyear: d => { ui.year = +d.year; ui.retFilter = ''; renderRetentionScreen(); show('retention'); },
   backmode: () => show('mode'), backyears: () => show('years'), cancelmode: () => show('home'),
+  filterRetTeam: d => {
+    ui.retFilter = d.tid || '';
+    const res = resolveRetentions(ui.mode, ui.year);
+    renderRetFilterRow(res, ui.retFilter);
+    applyRetFilter(res, ui.retFilter);
+  },
   golobby: () => ui.flow === 'create' ? createRoom() : startSolo(),
   showret: showRetentions,
   join: () => joinRoom(), leave: () => { if (confirm('Leave this room?')) leaveRoom(); },
@@ -1349,6 +1438,14 @@ const actions = {
   selectTradeTeam: d => {
     tradeState.selectedTeam = d.tid; tradeState.requestIds = [];
     renderProposeForm(historyGet(tradeState.histId), tradeState.myTeam, isTradeOpen(historyGet(tradeState.histId)));
+  },
+  controlTeam: d => {
+    tradeState.myTeam = d.tid || null;
+    tradeState.offerIds = [];
+    tradeState.requestIds = [];
+    tradeState.releaseIds = [];
+    tradeState.selectedTeam = null;
+    renderTradeScreen();
   },
   toggleRequest: d => {
     const pid = +d.pid;

@@ -428,26 +428,34 @@
         <div class="card trade-propose-card" id="tradeProposeCard">
           <div class="h-label">📤 Propose a Trade</div>
 
-          <div class="trade-step">
-            <label class="lbl">1 · Players you offer (from your squad)</label>
-            <div class="trade-player-pick" id="tradeOfferPick"></div>
+          <!-- shown only when no team is set (spectator / override) -->
+          <div id="tradeControlBanner" style="display:none">
+            <p class="hint" style="margin-bottom:8px">Pick a team to manage trades for:</p>
+            <div class="trade-team-pick" id="tradeControlPick"></div>
           </div>
 
-          <div class="trade-step">
-            <label class="lbl">2 · Team you want to trade with</label>
-            <div class="trade-team-pick" id="tradeTeamPick"></div>
-            <div class="ai-trade-note" id="tradeAiNote" style="display:none"></div>
-          </div>
+          <div id="tradeProposeInner">
+            <div class="trade-step">
+              <label class="lbl">1 · Players you offer (from your squad)</label>
+              <div class="trade-player-pick" id="tradeOfferPick"></div>
+            </div>
 
-          <div class="trade-step">
-            <label class="lbl">3 · Players you want from them</label>
-            <div class="trade-player-pick" id="tradeRequestPick"></div>
-          </div>
+            <div class="trade-step">
+              <label class="lbl">2 · Team you want to trade with</label>
+              <div class="trade-team-pick" id="tradeTeamPick"></div>
+              <div class="ai-trade-note" id="tradeAiNote" style="display:none"></div>
+            </div>
 
-          <button class="btn big primary" id="btnSendTrade" data-act="sendTrade" disabled>
-            Send Proposal
-          </button>
-          <div class="hint" id="tradeProposeHint" style="margin-top:6px;text-align:center"></div>
+            <div class="trade-step">
+              <label class="lbl">3 · Players you want from them</label>
+              <div class="trade-player-pick" id="tradeRequestPick"></div>
+            </div>
+
+            <button class="btn big primary" id="btnSendTrade" data-act="sendTrade" disabled>
+              Send Proposal
+            </button>
+            <div class="hint" id="tradeProposeHint" style="margin-top:6px;text-align:center"></div>
+          </div>
         </div>
 
         <!-- release players -->

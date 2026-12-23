@@ -428,6 +428,8 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 
 /* squad accordion cards */
 .trade-squad-card{background:var(--paper);border:1.5px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.trade-squad-card.controlled{border-color:var(--blue);border-width:2px}
+.trade-squad-card.controlled .trade-squad-header{background:#e8f0fe}
 .trade-squad-header{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;background:var(--paper2);border-bottom:1px solid var(--line);user-select:none}
 .trade-squad-header:hover{background:var(--line)}
 .trade-squad-header .tb{flex-shrink:0}
@@ -465,6 +467,10 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 
 /* AI trade request note */
 .ai-trade-note{font-size:12px;padding:7px 10px;border-radius:3px;background:#fff8e6;border:1.5px solid #f0c040;color:#7a5800;margin-top:8px;line-height:1.5}
+
+/* Control-team banner (spectator → pick team to manage) */
+.trade-control-banner{background:var(--paper2);border:1.5px dashed var(--line2);border-radius:3px;padding:10px 12px;margin-bottom:14px}
+.trade-control-banner p{font-size:13px;color:var(--ink2);margin-bottom:8px}
 
 /* proposals list */
 .prop-card{background:var(--paper2);border:1.5px solid var(--line);border-radius:3px;padding:12px 14px;margin-bottom:8px}

@@ -506,6 +506,12 @@ select:disabled{background:var(--paper2);color:var(--dim)}
 .psel-role{font-size:11px;color:var(--dim)}
 .psel-price{font-size:12px;color:var(--gold);font-weight:700}
 
+/* in-auction trade tab two-column grid */
+.tab-body #tab-trade [style*="grid-template-columns:1fr 1fr"]{display:grid}
+@media(max-width:600px){
+  .tab-body [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+}
+
 /* responsive */
 @media(max-width:760px){
   .trade-cols{grid-template-columns:1fr}
